@@ -84,10 +84,14 @@
                            HorizontalAlignment="Left"
                            Text="Version 1.0.0"/>
             </StackPanel>
-            
-            <usercontrols:SearchBar Grid.Column="1" DockPanel.Dock="Top" x:Name="SettingsSearchBar"
-                                    VerticalAlignment="Top" HorizontalAlignment="Right"
-                                    Width="500"/>
+            <StackPanel Grid.Column="1">
+                <TextBlock Grid.Column="1" Style="{StaticResource NormalTextStyle}" FontSize="27"
+                           Text="{Binding CurrentSectionName}"
+                           VerticalAlignment="Center" HorizontalAlignment="Left"/>
+                <TextBlock Style="{StaticResource DescriptionTextStyle}"
+                           Text="{Binding SectionDescription}"
+                           VerticalAlignment="Center" HorizontalAlignment="Left"/>
+            </StackPanel>
         </Grid>
         <Grid DockPanel.Dock="Left" Background="{DynamicResource LeftMenuGradientBackground}">
             <StackPanel Width="200">
