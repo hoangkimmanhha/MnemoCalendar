@@ -2,7 +2,7 @@
     "settings": {
         "theme": "dark",
         "language": "en-us",
-        "notification": 600,
+        "notification": 600
     },
     "schema": "schema.sql",
     "database": {
