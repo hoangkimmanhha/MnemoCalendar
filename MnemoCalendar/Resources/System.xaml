@@ -21,6 +21,7 @@
     <Style x:Key="DescriptionTextStyle" TargetType="TextBlock" BasedOn="{StaticResource NormalTextStyle}">
         <Setter Property="FontSize" Value="{StaticResource FontSizeSmall}"/>
         <Setter Property="FontFamily" Value="{StaticResource DescriptionFont}"/>
+        <Setter Property="Foreground" Value="Gray"/>
     </Style>
 
     <Style x:Key="BaseButtonStyle" TargetType="Button">

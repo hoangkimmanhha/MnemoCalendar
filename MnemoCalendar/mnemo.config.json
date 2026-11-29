@@ -1,17 +1,8 @@
 {
-    "theme": {
-        "default": {
-            "primary-color": "#0078D4",
-            "secondary-color": "#64748B"
-        },
-        "light": {
-            "primary-color": "#0078D4",
-            "secondary-color": "#475569"
-        },
-        "dark": {
-            "primary-color": "#60CDFF",
-            "secondary-color": "#94A3B8"
-        }
+    "settings": {
+        "theme": "dark",
+        "language": "en-us",
+        "notification": 600
     },
     "schema": "schema.sql",
     "database": {
