@@ -10,7 +10,7 @@
     <FontFamily x:Key="SystemFont">/MnemoCalendar;component/Assets/Fonts/#SVN-Aller</FontFamily>
     <FontFamily x:Key="DescriptionFont">/MnemoCalendar;component/Assets/Fonts/#Calibri</FontFamily>
     <sys:Double x:Key="FontSizeRegular">20</sys:Double>
-    <sys:Double x:Key="FontSizeSmall">12</sys:Double>
+    <sys:Double x:Key="FontSizeSmall">14</sys:Double>
     <sys:Double x:Key="FontSizeTitle">35</sys:Double>
 
     <Style x:Key="NormalTextStyle" TargetType="TextBlock">
@@ -245,6 +245,8 @@
         <Setter Property="BorderBrush" Value="Gray"/>
         <Setter Property="BorderThickness" Value="1"/>
         <Setter Property="Foreground" Value="{DynamicResource ForegroundColor}"/>
+        <Setter Property="FontFamily" Value="{StaticResource DescriptionFont}"/>
+        <Setter Property="FontSize" Value="{StaticResource FontSizeSmall}"/>
         <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled"/>
         <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto"/>
         <Setter Property="ScrollViewer.CanContentScroll" Value="true"/>
@@ -315,6 +317,8 @@
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="VerticalContentAlignment" Value="Center"/>
         <Setter Property="Margin" Value="0,3"/>
+        <Setter Property="FontFamily" Value="{StaticResource DescriptionFont}"/>
+        <Setter Property="FontSize" Value="{StaticResource FontSizeSmall}"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="CheckBox">
