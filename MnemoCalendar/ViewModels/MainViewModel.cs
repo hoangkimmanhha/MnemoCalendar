@@ -2,8 +2,8 @@
 using CommunityToolkit.Mvvm.Input;
 using MnemoCalendar.Services;
 using MnemoCalendar.Views;
-using System.Collections.ObjectModel; // Thêm để dùng ObservableCollection cập nhật UI tự động
-using System.ComponentModel; // Thêm để dùng PropertyChangedEventArgs
+using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Windows;
 
 namespace MnemoCalendar.ViewModels;
@@ -12,12 +12,31 @@ public partial class MainViewModel : ObservableObject
 {
     private readonly CalendarService _calendarService = new();
     public SearchBarViewModel SearchBarVM { get; } = new();
-
     public ObservableCollection<string> SearchResults { get; } = new();
+
+    public ObservableCollection<TagFilterItem> AvailableTags { get; } = new();
 
     public MainViewModel()
     {
         SearchBarVM.PropertyChanged += OnSearchBarPropertyChanged;
+        LoadTags();
+    }
+
+    private void LoadTags()
+    {
+        AvailableTags.Clear();
+        var tags = _calendarService.GetAllTags();
+        if (tags is null) return;
+
+        foreach (var tag in tags)
+        {
+            AvailableTags.Add(new TagFilterItem(ExecuteSearch)
+            {
+                Id = tag.Id,
+                Name = tag.Name,
+                ColorHex = tag.ColorHex!
+            });
+        }
     }
 
     private void OnSearchBarPropertyChanged(object? sender, PropertyChangedEventArgs e)
@@ -30,15 +49,23 @@ public partial class MainViewModel : ObservableObject
 
     private void ExecuteSearch()
     {
-        string keyword = SearchBarVM.SearchText;
+        string keyword = SearchBarVM.SearchText ?? string.Empty;
+
+        var selectedTagNames = AvailableTags
+            .Where(t => t.IsSelected)
+            .Select(t => t.Name)
+            .ToList();
 
         SearchResults.Clear();
-        if (string.IsNullOrWhiteSpace(keyword))
+
+        if (string.IsNullOrWhiteSpace(keyword) && selectedTagNames.Count == 0)
         {
             return;
         }
 
-        var events = _calendarService.SearchEventWithTags(keyword, null);
+        var events = _calendarService.SearchEventWithTags(
+            keyword,
+            selectedTagNames.Count > 0 ? selectedTagNames : null);
 
         if (events is null) return;
 

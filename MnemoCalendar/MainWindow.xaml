@@ -142,14 +142,25 @@
                     Background="Gray" 
                     Margin="12,0"/>
             <GroupBox Grid.Row="2" Header="Showing tags:" FontFamily="{StaticResource DescriptionFont}"
-                      Foreground="{DynamicResource ForegroundColor}"
-                      BorderThickness="0"
-                      Margin="8,10,8,10">
+          Foreground="{DynamicResource ForegroundColor}"
+          BorderThickness="0"
+          Margin="8,10,8,10">
                 <ListBox Style="{DynamicResource ResultListBoxStyle}"
+                         ItemsSource="{Binding AvailableTags}"
                          d:ItemsSource="{d:SampleData ItemCount=5}"
-                          Padding="3"/>
+                         MaxHeight="130"
+                         Padding="3">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <CheckBox Style="{StaticResource TagCheckBoxStyle}"
+                                      Content="{Binding Name}"
+                                      Foreground="{Binding ColorHex}"
+                                      IsChecked="{Binding IsSelected, Mode=TwoWay}"/>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
             </GroupBox>
-            
+
             <Border Grid.Row="2" Height="1"
                     VerticalAlignment="Bottom"
                     Background="Gray" 
