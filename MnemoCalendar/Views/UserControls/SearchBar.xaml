@@ -65,10 +65,20 @@
                   Foreground="{DynamicResource ForegroundColor}"
                   BorderThickness="0">
             <Grid>
-                <Button x:Name="SearchButton" Style="{StaticResource DefaultButtonStyle}"
-VerticalAlignment="Center" HorizontalAlignment="Right">
-                    <iconPacks:PackIconMaterial Kind="Magnify"
-            Width="25" Height="25"/>
+                <Button x:Name="ClearButton"
+                        VerticalAlignment="Center" HorizontalAlignment="Right"
+                        Command="{Binding ClearCommand}">
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
+                            <Style.Triggers>
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter Property="Foreground" Value="Gray"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                    <iconPacks:PackIconMaterial Kind="Close"
+                                                Width="20" Height="20"/>
                 </Button>
                 <TextBox x:Name="SearchBarInput"
                          Margin="0,0,35,0" Background="Transparent"
