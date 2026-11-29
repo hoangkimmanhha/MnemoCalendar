@@ -187,4 +187,9 @@ public class CalendarService
             throw;
         }
     }
+    public List<CalendarEvent>? SearchEventWithTags(string query, List<string>? TagNames=null)
+    {
+        var eventRepository = new SqliteEventRepository(_db);
+        return eventRepository.SearchEventsWithTags(query, TagNames);
+    }
 }
