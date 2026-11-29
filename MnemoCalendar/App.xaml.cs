@@ -31,7 +31,7 @@ public partial class App : Application
         NormalInitialize();
         // TestInitialize();
 
-        var mainWindow = new SettingsWindow();
+        var mainWindow = new MainWindow();
         mainWindow.Show();
     }
 }
