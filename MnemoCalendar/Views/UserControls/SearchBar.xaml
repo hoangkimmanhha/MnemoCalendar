@@ -67,7 +67,8 @@
             <Grid>
                 <Button x:Name="ClearButton"
                         VerticalAlignment="Center" HorizontalAlignment="Right"
-                        Command="{Binding ClearCommand}">
+                        Command="{Binding ClearCommand}"
+                        Click="ClearButton_Click">
                     <Button.Style>
                         <Style TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
                             <Style.Triggers>

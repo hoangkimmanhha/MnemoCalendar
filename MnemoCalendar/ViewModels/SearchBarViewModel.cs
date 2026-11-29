@@ -1,8 +1,5 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using MnemoCalendar.Models;
-using MnemoCalendar.Services;
-using Windows.ApplicationModel.VoiceCommands;
 
 namespace MnemoCalendar.ViewModels;
 
