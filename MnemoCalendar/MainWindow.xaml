@@ -61,15 +61,34 @@
                            Text="Mnemo Calendar"
                            Foreground="{StaticResource ForegroundColor}"/>
             </StackPanel>
-            <TextBlock Grid.Column="1" Style="{StaticResource NormalTextStyle}"
-                       Text="Nov, 2026"
-                       FontSize="25"/>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button Style="{DynamicResource DefaultButtonStyle}"
+                        x:Name="PreviousMonthButton"
+                        Width="35" Height="35"
+                        Command="{Binding ShowPreviousMonthCommand}">
+                    <iconPacks:Material Kind="ChevronLeft"
+                                        Width="25" Height="25"/>
+                </Button>
+                <TextBlock Style="{StaticResource NormalTextStyle}"
+                           Text="{Binding CurrentMonth, StringFormat='MMM, yyyy'}"
+                           FontSize="25"
+                           MinWidth="120" TextAlignment="Center"
+                           Margin="10,0"/>
+                <Button Style="{DynamicResource DefaultButtonStyle}"
+                        x:Name="NextMonthButton"
+                        Width="35" Height="35"
+                        Command="{Binding ShowNextMonthCommand}">
+                    <iconPacks:Material Kind="ChevronRight"
+                                        Width="25" Height="25"/>
+                </Button>
+            </StackPanel>
             <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right">
                 <Button Style="{DynamicResource RoundedButtonStyle}"
                         x:Name="JumpTodayButton" Content="Today"
                         BorderThickness=".7" BorderBrush="{DynamicResource ForegroundColor}"
                         Height="40" Padding="20,0" Margin="0,0,15,0"
-                        FontSize="{StaticResource FontSizeRegular}"/>
+                        FontSize="{StaticResource FontSizeRegular}"
+                        Command="{Binding JumpTodayCommand}"/>
                 <ToggleButton Style="{DynamicResource RoundedToggleButtonStyle}"
                               x:Name="SwitchViewButton"
                               Foreground="{DynamicResource ForegroundColor}"
@@ -204,12 +223,58 @@
 
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <Border BorderBrush="{DynamicResource SecondaryColor}" BorderThickness="0.5" Padding="6">
+                        <Button Style="{StaticResource DayCellButtonStyle}"
+                                Tag="{Binding DataContext, RelativeSource={RelativeSource AncestorType=Window}}"
+                                Click="DayCell_Click">
+                            <Button.ContextMenu>
+                                <ContextMenu Style="{StaticResource NormalContextMenuStyle}">
+                                    <MenuItem Header="New event"
+                                              Command="{Binding PlacementTarget.Tag.CreateEventCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                              CommandParameter="{Binding}">
+                                        <MenuItem.Icon>
+                                            <iconPacks:PackIconMaterial Kind="CalendarPlus" Width="20" Height="20"/>
+                                        </MenuItem.Icon>
+                                    </MenuItem>
+                                    <MenuItem Header="New reminder"
+                                              Command="{Binding PlacementTarget.Tag.CreateReminderCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                              CommandParameter="{Binding}">
+                                        <MenuItem.Icon>
+                                            <iconPacks:PackIconMaterial Kind="BellPlusOutline" Width="20" Height="20"/>
+                                        </MenuItem.Icon>
+                                    </MenuItem>
+                                    <MenuItem Header="View day"
+                                              Command="{Binding PlacementTarget.Tag.OpenDayViewCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                              CommandParameter="{Binding}">
+                                        <MenuItem.Icon>
+                                            <iconPacks:PackIconMaterial Kind="ViewDayOutline" Width="20" Height="20"/>
+                                        </MenuItem.Icon>
+                                    </MenuItem>
+                                </ContextMenu>
+                            </Button.ContextMenu>
                             <StackPanel>
-                                <TextBlock Text="{Binding DayNumber}" FontWeight="SemiBold"/>
+                                <Border x:Name="DayBadge"
+                                        Width="34" Height="34" CornerRadius="17"
+                                        HorizontalAlignment="Center"
+                                        Background="Transparent">
+                                    <TextBlock x:Name="DayText" Style="{StaticResource NormalTextStyle}"
+                                               Text="{Binding DayNumber}" FontWeight="SemiBold"/>
+                                </Border>
                                 <!-- Put events here -->
                             </StackPanel>
-                        </Border>
+                        </Button>
+                        <DataTemplate.Triggers>
+                            <DataTrigger Binding="{Binding IsSunday}" Value="True">
+                                <Setter TargetName="DayText" Property="Foreground" Value="#FFAE2929"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding IsCurrentMonth}" Value="False">
+                                <Setter TargetName="DayText" Property="Opacity" Value=".5"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding IsToday}" Value="True">
+                                <Setter TargetName="DayBadge" Property="Background" Value="{DynamicResource PrimaryColor}"/>
+                                <Setter TargetName="DayText" Property="Foreground" Value="{DynamicResource BackgroundColor}"/>
+                                <Setter TargetName="DayText" Property="FontWeight" Value="Bold"/>
+                            </DataTrigger>
+                        </DataTemplate.Triggers>
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
