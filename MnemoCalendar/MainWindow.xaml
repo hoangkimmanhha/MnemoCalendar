@@ -6,6 +6,7 @@
         xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
         xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
         xmlns:usercontrols="clr-namespace:MnemoCalendar.Views.UserControls"
+        xmlns:gif="https://github.com/XamlAnimatedGif/XamlAnimatedGif"
         xmlns:local="clr-namespace:MnemoCalendar"
         mc:Ignorable="d"
         Title="Mnemo Calendar" Height="700" Width="1000"
