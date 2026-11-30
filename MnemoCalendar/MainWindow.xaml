@@ -1,4 +1,4 @@
-﻿<Window x:Class="MnemoCalendar.MainWindow"
+<Window x:Class="MnemoCalendar.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -35,6 +35,12 @@
             <DoubleAnimationUsingKeyFrames Storyboard.TargetName="MiddleLineBreak" Storyboard.TargetProperty="(UIElement.Opacity)">
                 <EasingDoubleKeyFrame KeyTime="00:00:00.2000000" Value="0"/>
             </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="Mascot" Storyboard.TargetProperty="(UIElement.Opacity)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00.2000000" Value="1"/>
+            </DoubleAnimationUsingKeyFrames>
+            <ThicknessAnimationUsingKeyFrames Storyboard.TargetName="Mascot" Storyboard.TargetProperty="(FrameworkElement.Margin)">
+                <EasingThicknessKeyFrame KeyTime="00:00:00.2000000" Value="-70,100,0,0"/>
+            </ThicknessAnimationUsingKeyFrames>
         </Storyboard>
         <Storyboard x:Key="ExpandMenu">
             <DoubleAnimationUsingKeyFrames Storyboard.TargetName="menu" Storyboard.TargetProperty="(FrameworkElement.Width)">
@@ -58,6 +64,12 @@
             <DoubleAnimationUsingKeyFrames Storyboard.TargetName="MiddleLineBreak" Storyboard.TargetProperty="(UIElement.Opacity)">
                 <EasingDoubleKeyFrame KeyTime="00:00:00.2000000" Value="1"/>
             </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="Mascot" Storyboard.TargetProperty="(UIElement.Opacity)">
+                <EasingDoubleKeyFrame KeyTime="00:00:00.2000000" Value="0"/>
+            </DoubleAnimationUsingKeyFrames>
+            <ThicknessAnimationUsingKeyFrames Storyboard.TargetName="Mascot" Storyboard.TargetProperty="(FrameworkElement.Margin)">
+                <EasingThicknessKeyFrame KeyTime="00:00:00.2000000" Value="-70,320,0,0"/>
+            </ThicknessAnimationUsingKeyFrames>
         </Storyboard>
     </Window.Resources>
     <DockPanel>
@@ -197,6 +209,21 @@
                     </ListBox.ItemTemplate>
                 </ListBox>
             </GroupBox>
+
+            <Image x:Name="Mascot" Grid.Row="1" Grid.RowSpan="2"
+                   Width="230" Height="230"
+                   VerticalAlignment="Top" HorizontalAlignment="Left"
+                   Margin="-70,300,0,0"
+                   gif:AnimationBehavior.SourceUri="{Binding MascotPath}"
+                   gif:AnimationBehavior.RepeatBehavior="Forever"
+                   Stretch="Uniform" Panel.ZIndex="-1" Opacity="0"
+                   RenderTransformOrigin="0.5,0.5">
+                <Image.RenderTransform>
+                    <TransformGroup>
+                        <TranslateTransform/>
+                    </TransformGroup>
+                </Image.RenderTransform>
+            </Image>
 
             <Border Grid.Row="2" Height="1"
                     VerticalAlignment="Bottom"
