@@ -79,6 +79,7 @@ public class NotificationService
             .AddText($"Playing {ringtone}")
             .AddAudio(new Uri(GetRingtoneString(ringtone)))
             .SetToastScenario(ToastScenario.Alarm)
+            .AddButton(new ToastButtonDismiss())
             .AddAppLogoOverride(new Uri($"file:///{PathHelper.BaseDirectory("Assests", "Media", "icon.png")}"))
             .Show();
     }
