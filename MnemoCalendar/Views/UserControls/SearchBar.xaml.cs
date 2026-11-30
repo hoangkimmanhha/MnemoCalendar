@@ -10,5 +10,10 @@ namespace MnemoCalendar.Views.UserControls
         {
             InitializeComponent();
         }
+
+        private void ClearButton_Click(object sender, RoutedEventArgs e)
+        {
+            SearchBarInput.Focus();
+        }
     }
 }

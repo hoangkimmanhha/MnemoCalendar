@@ -15,6 +15,21 @@ public partial class SettingsViewModel : ObservableObject
     [ObservableProperty]
     private ObservableObject _currentSectionViewModel;
 
+    [ObservableProperty]
+    private string _currentSectionName = string.Empty;
+
+    private readonly Dictionary<string, string> _sectionDescriptionPool = new()
+    {
+        {"Theme", "Switch between dark mode and light mode"},
+        {"Language","Select your language" },
+        {"Notification", "Customize notification preferences"},
+        {"Data", "Import or Export your calendar data to bring to another devices"},
+        {"About", "See more about authors and app details"}
+    };
+
+    [ObservableProperty]
+    private string _sectionDescription = string.Empty;
+
     public SettingsViewModel()
     {
         _settingsService = new SettingsService();
@@ -22,6 +37,8 @@ public partial class SettingsViewModel : ObservableObject
         _themeVM = new ThemeViewModel(_settings, () => _settingsService.Save(_settings));
 
         CurrentSectionViewModel = _themeVM;
+        CurrentSectionName = "Theme";
+        SectionDescription = _sectionDescriptionPool["Theme"];
     }
 
     [RelayCommand]
@@ -32,5 +49,7 @@ public partial class SettingsViewModel : ObservableObject
             "Theme" => _themeVM,
             _ => _themeVM
         };
+        CurrentSectionName = section;
+        SectionDescription = _sectionDescriptionPool[section];
     }
 }
