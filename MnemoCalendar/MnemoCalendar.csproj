@@ -23,7 +23,6 @@
 
   <ItemGroup>
     <Resource Include="Assets\**\*" />
-    <Resource Include="icon.png" />
   </ItemGroup>
 
   <ItemGroup>

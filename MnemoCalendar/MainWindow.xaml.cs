@@ -1,4 +1,5 @@
-﻿using System.Windows;
+﻿using MnemoCalendar.ViewModels;
+using System.Windows;
 
 namespace MnemoCalendar
 {
@@ -7,7 +8,7 @@ namespace MnemoCalendar
         public MainWindow()
         {
             InitializeComponent();
-
+            DataContext = new MainViewModel();
         }
     }
 }

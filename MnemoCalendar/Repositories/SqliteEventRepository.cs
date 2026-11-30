@@ -140,18 +140,39 @@ public class SqliteEventRepository: IEventRepository
         }
         else return null;
     }
-    public List<CalendarEvent>? SearchEvents(string query)
+    public List<CalendarEvent>? SearchEventsWithTags(string query, List<string>? TagNames)
     {
         using var connection = new SqliteConnection(_connectionString);
         connection.Open();
 
         using var command = connection.CreateCommand();
-        command.CommandText =
-            @"SELECT * FROM events
-            WHERE title LIKE $query OR description LIKE $query OR location LIKE $query;";
         command.Parameters.AddWithValue("$query", $"%{query}%");
 
-        var reader = command.ExecuteReader();
+        if (TagNames == null || TagNames.Count == 0)
+        {
+            command.CommandText =
+                @"SELECT * FROM events
+              WHERE title LIKE $query OR description LIKE $query OR location LIKE $query;";
+        }
+        else
+        {
+            var tagParams = new List<string>();
+            for (int i = 0; i < TagNames.Count; i++)
+            {
+                string paramName = $"$tag{i}";
+                tagParams.Add(paramName);
+                command.Parameters.AddWithValue(paramName, TagNames[i]);
+            }
+
+            command.CommandText = 
+                $@"SELECT DISTINCT events.* FROM events
+                INNER JOIN event_tags ON events.id = event_tags.event_id
+                INNER JOIN tags ON event_tags.tag_id = tags.id
+                WHERE (title LIKE $query OR description LIKE $query OR location LIKE $query)
+                AND tags.name IN ({string.Join(", ", tagParams)});";
+        }
+
+        using var reader = command.ExecuteReader();
 
         if (reader.HasRows)
         {

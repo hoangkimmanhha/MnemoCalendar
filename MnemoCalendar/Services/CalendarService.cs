@@ -187,4 +187,14 @@ public class CalendarService
             throw;
         }
     }
+    public List<CalendarEvent>? SearchEventWithTags(string query, List<string>? TagNames=null)
+    {
+        var eventRepository = new SqliteEventRepository(_db);
+        return eventRepository.SearchEventsWithTags(query, TagNames);
+    }
+    public List<Tag>? GetAllTags()
+    {
+        var tagRepository = new SqliteTagRepository(_db);
+        return tagRepository.GetAllTags();
+    }
 }
