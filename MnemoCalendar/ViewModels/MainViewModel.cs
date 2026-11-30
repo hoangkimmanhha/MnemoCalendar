@@ -1,5 +1,6 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using MnemoCalendar.Helpers;
 using MnemoCalendar.Services;
 using MnemoCalendar.Views;
 using System.Collections.ObjectModel;
@@ -16,10 +17,14 @@ public partial class MainViewModel : ObservableObject
 
     public ObservableCollection<TagFilterItem> AvailableTags { get; } = new();
 
+    [ObservableProperty]
+    public string _mascotPath = string.Empty;
+
     public MainViewModel()
     {
         SearchBarVM.PropertyChanged += OnSearchBarPropertyChanged;
         LoadTags();
+        MascotPath = $"/Assets/Media/{ConfigReader.Parse("mascot")!}.gif";
     }
 
     private void LoadTags()
