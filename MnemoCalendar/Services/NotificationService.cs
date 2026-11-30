@@ -21,12 +21,14 @@ public class NotificationService
                 .AddAttributionText(calendarEvent.Description ?? "")
                 .AddAppLogoOverride(new Uri($"file:///{PathHelper.BaseDirectory("Assets", "Media", "icon.png")}"))
                 .SetToastScenario(ToastScenario.Alarm)
+                .AddButton(new ToastButtonDismiss())
+                .AddButton(new ToastButtonSnooze(customContent: "Snooze (10 mins)"))
                 .AddAudio(new ToastAudio
                 {
                     Loop = true,
                     Src = new Uri(GetRingtoneString(ConfigReader.Parse("ringtone.current")!))
                 })
-                .Schedule(calendarEvent.StartAt.AddMinutes(reminderMin), toast =>
+                .Schedule(calendarEvent.StartAt.AddMinutes(-reminderMin), toast =>
                 {
                     toast.Tag = calendarEvent.Id.ToString(); // Use event ID as the ID for scheduled events.
                 });
