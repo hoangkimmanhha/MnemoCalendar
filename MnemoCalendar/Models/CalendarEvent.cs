@@ -21,6 +21,10 @@ public class CalendarEvent
     /// Leave blank
     /// </summary>
     public DateTimeOffset UpdatedAtUtc { get; set; }
+    /// <summary>
+    /// Reminder before this time for each event. Null means don't notify.
+    /// </summary>
+    public int? ReminderMinute { get; set; }
 
     /// <summary>
     /// Use to print information of a CalendarEvent out of console.

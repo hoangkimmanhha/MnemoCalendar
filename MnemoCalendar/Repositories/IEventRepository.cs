@@ -23,7 +23,7 @@ public interface IEventRepository
     /// <summary>
     /// Search and filter events that match the query by title (or any field).
     /// </summary>
-    public List<CalendarEvent>? SearchEvents(string query);
+    public List<CalendarEvent>? SearchEventsWithTags(string query, List<string>? TagNames);
 
     /// <summary>
     /// Permanently delete an event (and its related records).
