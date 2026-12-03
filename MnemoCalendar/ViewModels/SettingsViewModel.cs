@@ -20,7 +20,7 @@ public partial class SettingsViewModel : ObservableObject
 
     private readonly Dictionary<string, string> _sectionDescriptionPool = new()
     {
-        {"Theme", "Switch between dark mode and light mode"},
+        {"Theme", "Customize color mode, primary accent color, and text scale across Mnemo Calendar."},
         {"Language","Select your language" },
         {"Notification", "Customize notification preferences"},
         {"Data", "Import or Export your calendar data to bring to another devices"},
