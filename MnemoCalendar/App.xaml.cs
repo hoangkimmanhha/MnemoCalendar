@@ -1,8 +1,7 @@
-﻿using System.IO;
 using System.Text;
 using System.Windows;
 using MnemoCalendar.Data;
-using MnemoCalendar.Helpers;
+using MnemoCalendar.Services;
 using MnemoCalendar.Tests;
 using MnemoCalendar.Views;
 
@@ -22,6 +21,10 @@ public partial class App : Application
     private void NormalInitialize()
     {
         DatabaseInitializer.Initialize(db: "database.main");
+
+        var settingsService = new SettingsService();
+        var savedSettings = settingsService.Load();
+        ThemeService.ApplySettings(savedSettings);
     }
 
     protected override void OnStartup(StartupEventArgs e)

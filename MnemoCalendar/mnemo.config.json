@@ -33,5 +33,29 @@
             "MediumPurple": "#9370DB",
             "SlateGray": "#708090"
         }
-    }
+    },
+    "ringtone": {
+        "current": "Alarm",
+        "list": [
+            "Alarm",
+            "Alarm2",
+            "Alarm3",
+            "Alarm4",
+            "Alarm5",
+            "Alarm6",
+            "Alarm7",
+            "Alarm8",
+            "Alarm9",
+            "Call",
+            "Call2",
+            "Call3",
+            "Call4",
+            "Call5",
+            "Call6",
+            "Call7",
+            "Call8",
+            "Call9"
+        ]
+    },
+    "mascot": "Rocket"
 }
