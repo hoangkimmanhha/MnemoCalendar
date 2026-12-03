@@ -9,6 +9,8 @@ namespace MnemoCalendar.ViewModels;
 
 public partial class MainViewModel : ObservableObject
 {
+    private const int WeeksInGrid = 6;
+
     [ObservableProperty]
     private ObservableCollection<CalendarDay> _daysInMonth = new();
 
@@ -26,11 +28,10 @@ public partial class MainViewModel : ObservableObject
         var firstDay = new DateOnly(anyDayInMonth.Year, anyDayInMonth.Month, 1);
         CurrentMonth = firstDay;
         int leadingDays = ((int)firstDay.DayOfWeek + 6) % 7;
-        int weeks = (leadingDays + DateTime.DaysInMonth(firstDay.Year, firstDay.Month) + 6) / 7;
         var gridStart = firstDay.AddDays(-leadingDays);
 
         var days = new ObservableCollection<CalendarDay>();
-        for (int i = 0; i < weeks * 7; i++)
+        for (int i = 0; i < WeeksInGrid * 7; i++)
         {
             var date = gridStart.AddDays(i);
             days.Add(new CalendarDay
