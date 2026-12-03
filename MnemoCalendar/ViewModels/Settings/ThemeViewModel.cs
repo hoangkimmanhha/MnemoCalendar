@@ -46,21 +46,9 @@ public partial class ThemeViewModel : ObservableObject
         AccentColors.Clear();
         var configColors = ConfigReader.ParseDictionary("default.colors");
 
-        if (configColors.Count > 0)
+        foreach (var (name, hex) in configColors)
         {
-            foreach (var (name, hex) in configColors)
-            {
-                AccentColors.Add(new AccentColorOption { Name = name, Hex = hex });
-            }
-        }
-        else
-        {
-            AccentColors.Add(new AccentColorOption { Name = "Sky Blue", Hex = "#67B0EB" });
-            AccentColors.Add(new AccentColorOption { Name = "Windows Blue", Hex = "#0078D4" });
-            AccentColors.Add(new AccentColorOption { Name = "Emerald", Hex = "#3CB371" });
-            AccentColors.Add(new AccentColorOption { Name = "Coral", Hex = "#FF7F50" });
-            AccentColors.Add(new AccentColorOption { Name = "Purple", Hex = "#9370DB" });
-            AccentColors.Add(new AccentColorOption { Name = "Teal", Hex = "#008080" });
+            AccentColors.Add(new AccentColorOption { Name = name, Hex = hex });
         }
     }
 
