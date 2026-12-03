@@ -9,10 +9,6 @@
              d:DesignHeight="500" d:DesignWidth="620">
     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
         <StackPanel Margin="24,20">
-            <TextBlock Style="{StaticResource SettingsSectionTitleStyle}" Text="Theme &amp; Appearance"/>
-            <TextBlock Style="{StaticResource SettingsSectionSubtitleStyle}"
-                       Text="Customize color mode, primary accent color, and text scale across Mnemo Calendar."/>
-
             <!-- Theme Mode Card (2D Graphics preview + RadioButton ControlTemplate) -->
             <Border Style="{StaticResource SettingsCardStyle}">
                 <StackPanel>

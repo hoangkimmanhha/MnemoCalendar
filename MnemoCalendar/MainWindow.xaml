@@ -87,7 +87,7 @@
                               Margin="0,5,10,5" Padding="0">
                     <iconPacks:PackIconMaterial Kind="Menu"
                                                 Width="30" Height="30"
-                                                Foreground="{StaticResource ResourceKey=ForegroundColor}" RenderTransformOrigin="0.488,0.783"/>
+                                                Foreground="{DynamicResource ResourceKey=ForegroundColor}" RenderTransformOrigin="0.488,0.783"/>
                     <ToggleButton.Triggers>
                         <EventTrigger RoutedEvent="ToggleButton.Checked">
                             <BeginStoryboard Storyboard="{StaticResource CollapseMenu}"/>
@@ -105,10 +105,9 @@
                     </Border.Background>
                 </Border>
 
-                <TextBlock FontFamily="{StaticResource SystemFont}" FontSize="{StaticResource FontSizeTitle}" FontWeight="Bold"
+                <TextBlock Style="{StaticResource NormalTextStyle}" FontSize="{StaticResource FontSizeTitle}" FontWeight="Bold"
                            VerticalAlignment="Center"
-                           Text="Mnemo Calendar"
-                           Foreground="{StaticResource ForegroundColor}"/>
+                           Text="Mnemo Calendar"/>
             </StackPanel>
             <TextBlock Grid.Column="1" Style="{StaticResource NormalTextStyle}"
                        Text="Nov, 2026"
@@ -230,7 +229,7 @@
                     Background="Gray" 
                     Margin="12,0"/>
             <usercontrols:Clock x:Name="clock" Grid.Row="3"/>
-            <usercontrols:MiniClock x:Name="miniclock" Grid.Row="3" Opacity="0"/>
+            <usercontrols:MiniClock x:Name="miniclock" Grid.Row="3" Opacity="0"/>   
         </Grid>
         <Grid x:Name="main" Background="{DynamicResource BackgroundColor}">
             <Grid.RowDefinitions>
