@@ -1,6 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using MnemoCalendar.Helpers;
+using MnemoCalendar.Models;
 using MnemoCalendar.Services;
 using MnemoCalendar.Views;
 using System.Collections.ObjectModel;
@@ -11,6 +12,8 @@ namespace MnemoCalendar.ViewModels;
 
 public partial class MainViewModel : ObservableObject
 {
+    private const int WeeksInGrid = 6;
+
     private readonly CalendarService _calendarService = new();
     public SearchBarViewModel SearchBarVM { get; } = new();
     public ObservableCollection<string> SearchResults { get; } = new();
@@ -20,11 +23,18 @@ public partial class MainViewModel : ObservableObject
     [ObservableProperty]
     public string _mascotPath = string.Empty;
 
+    [ObservableProperty]
+    private ObservableCollection<CalendarDay> _daysInMonth = new();
+
+    [ObservableProperty]
+    private DateOnly _currentMonth;
+
     public MainViewModel()
     {
         SearchBarVM.PropertyChanged += OnSearchBarPropertyChanged;
         LoadTags();
         MascotPath = $"/Assets/Media/{ConfigReader.Parse("mascot")!}.gif";
+        LoadMonth(DateOnly.FromDateTime(DateTime.Today));
     }
 
     private void LoadTags()
@@ -78,6 +88,64 @@ public partial class MainViewModel : ObservableObject
         {
             SearchResults.Add($"[{ev.Id}] {ev.Title}");
         }
+    }
+
+    private void LoadMonth(DateOnly anyDayInMonth)
+    {
+        var today = DateOnly.FromDateTime(DateTime.Today);
+        var firstDay = new DateOnly(anyDayInMonth.Year, anyDayInMonth.Month, 1);
+        CurrentMonth = firstDay;
+        int leadingDays = ((int)firstDay.DayOfWeek + 6) % 7;
+        var gridStart = firstDay.AddDays(-leadingDays);
+
+        var days = new ObservableCollection<CalendarDay>();
+        for (int i = 0; i < WeeksInGrid * 7; i++)
+        {
+            var date = gridStart.AddDays(i);
+            days.Add(new CalendarDay
+            {
+                Date = date,
+                IsCurrentMonth = date.Month == firstDay.Month,
+                IsToday = date == today
+            });
+        }
+        DaysInMonth = days;
+    }
+
+    [RelayCommand]
+    void ShowPreviousMonth()
+    {
+        LoadMonth(CurrentMonth.AddMonths(-1));
+    }
+
+    [RelayCommand]
+    void ShowNextMonth()
+    {
+        LoadMonth(CurrentMonth.AddMonths(1));
+    }
+
+    [RelayCommand]
+    void JumpToday()
+    {
+        LoadMonth(DateOnly.FromDateTime(DateTime.Today));
+    }
+
+    [RelayCommand]
+    void CreateEvent(CalendarDay day)
+    {
+
+    }
+
+    [RelayCommand]
+    void CreateReminder(CalendarDay day)
+    {
+
+    }
+
+    [RelayCommand]
+    void OpenDayView(CalendarDay day)
+    {
+
     }
 
     [RelayCommand]

@@ -7,6 +7,7 @@
     <SolidColorBrush x:Key="SecondaryColor" Color="#D98218"/>
     <SolidColorBrush x:Key="ForegroundColor" Color="#1F2937"/>
     <SolidColorBrush x:Key="ButtonBackgroundColor" Color="#E5E9F0"/>
+    <SolidColorBrush x:Key="DividerColor" Color="#E2E8F0"/>
 
     <SolidColorBrush x:Key="CardBackgroundColor" Color="#FFFFFF"/>
     <SolidColorBrush x:Key="CardBorderColor" Color="#DCE2EC"/>
