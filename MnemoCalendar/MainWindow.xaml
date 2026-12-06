@@ -166,12 +166,14 @@
                 <RowDefinition Height="Auto"></RowDefinition>
                 <RowDefinition Height="150"></RowDefinition>
             </Grid.RowDefinitions>
-            <Button Grid.Row="0" Style="{DynamicResource BaseButtonStyle}" x:Name="CreateButton"
+            <Button Grid.Row="0" Style="{DynamicResource BaseButtonStyle}"
+                    x:Name="CreateButton" Tag="{Binding DataContext, RelativeSource={RelativeSource AncestorType=Window}}"
                     Height="65"
                     Margin="8" Padding="0"
                     VerticalAlignment="Center" HorizontalContentAlignment="Left"
                     Background="{DynamicResource PrimaryColor}"
-                    Foreground="{DynamicResource SurfaceColor}" RenderTransformOrigin="0.5,0.5">
+                    Foreground="{DynamicResource SurfaceColor}" RenderTransformOrigin="0.5,0.5"
+                    Click="CreateButton_Click">
                 <StackPanel Orientation="Horizontal">
                     <iconPacks:PackIconMaterial Kind="Plus"
                                                 VerticalAlignment="Center"
@@ -189,6 +191,28 @@
                         <BeginStoryboard Storyboard="{StaticResource ExpandMenu}"/>
                     </EventTrigger>
                 </Button.Triggers>
+                <Button.ContextMenu>
+                    <ContextMenu Style="{StaticResource NormalContextMenuStyle}">
+                        <MenuItem Header="New event"
+                                  Command="{Binding PlacementTarget.Tag.MainCreateEventCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}">
+                            <MenuItem.Icon>
+                                <iconPacks:PackIconMaterial Kind="CalendarPlus" Width="20" Height="20"/>
+                            </MenuItem.Icon>
+                        </MenuItem>
+                        <MenuItem Header="New tag"
+                                  Command="{Binding PlacementTarget.Tag.MainCreateTagCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}">
+                            <MenuItem.Icon>
+                                <iconPacks:PackIconMaterial Kind="TagPlusOutline" Width="20" Height="20"/>
+                            </MenuItem.Icon>
+                        </MenuItem>
+                        <MenuItem Header="New reminder"
+                                  Command="{Binding PlacementTarget.Tag.MainCreateReminderCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}">
+                            <MenuItem.Icon>
+                                <iconPacks:PackIconMaterial Kind="BellPlusOutline" Width="20" Height="20"/>
+                            </MenuItem.Icon>
+                        </MenuItem>
+                    </ContextMenu>
+                </Button.ContextMenu>
             </Button>
             <Border Height="1"
                     VerticalAlignment="Bottom"
