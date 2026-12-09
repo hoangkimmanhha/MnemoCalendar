@@ -194,19 +194,21 @@
                 <Button.ContextMenu>
                     <ContextMenu Style="{StaticResource NormalContextMenuStyle}">
                         <MenuItem Header="New event"
-                                  Command="{Binding PlacementTarget.Tag.MainCreateEventCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}">
+                                  Command="{Binding PlacementTarget.Tag.CreateEventCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                  CommandParameter="{x:Null}">
                             <MenuItem.Icon>
                                 <iconPacks:PackIconMaterial Kind="CalendarPlus" Width="20" Height="20"/>
                             </MenuItem.Icon>
                         </MenuItem>
                         <MenuItem Header="New tag"
-                                  Command="{Binding PlacementTarget.Tag.MainCreateTagCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}">
+                                  Command="{Binding PlacementTarget.Tag.CreateTagCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}">
                             <MenuItem.Icon>
                                 <iconPacks:PackIconMaterial Kind="TagPlusOutline" Width="20" Height="20"/>
                             </MenuItem.Icon>
                         </MenuItem>
                         <MenuItem Header="New reminder"
-                                  Command="{Binding PlacementTarget.Tag.MainCreateReminderCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}">
+                                  Command="{Binding PlacementTarget.Tag.CreateReminderCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                  CommandParameter="{x:Null}">
                             <MenuItem.Icon>
                                 <iconPacks:PackIconMaterial Kind="BellPlusOutline" Width="20" Height="20"/>
                             </MenuItem.Icon>
@@ -350,7 +352,6 @@
                                     <TextBlock x:Name="DayText" Style="{StaticResource NormalTextStyle}"
                                                Text="{Binding DayNumber}" FontWeight="SemiBold"/>
                                 </Border>
-                                <!-- Put events here -->
                             </StackPanel>
                         </Button>
                         <DataTemplate.Triggers>

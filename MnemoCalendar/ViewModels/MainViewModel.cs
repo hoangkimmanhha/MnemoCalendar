@@ -7,6 +7,7 @@ using MnemoCalendar.Views;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Windows;
+using Windows.Media.Core;
 
 namespace MnemoCalendar.ViewModels;
 
@@ -131,13 +132,19 @@ public partial class MainViewModel : ObservableObject
     }
 
     [RelayCommand]
-    void CreateEvent(CalendarDay day)
+    void CreateEvent(CalendarDay? day)
     {
 
     }
 
     [RelayCommand]
-    void CreateReminder(CalendarDay day)
+    void CreateTag()
+    {
+
+    }
+
+    [RelayCommand]
+    void CreateReminder(CalendarDay? day)
     {
 
     }
