@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.Input;
 using MnemoCalendar.Helpers;
 using MnemoCalendar.Models;
 using MnemoCalendar.Services;
+using MnemoCalendar.ViewModels.UserControls;
 using MnemoCalendar.Views;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
@@ -28,6 +29,24 @@ public partial class MainViewModel : ObservableObject
 
     [ObservableProperty]
     private DateOnly _currentMonth;
+
+    public DayViewModel DayVM { get; } = new();
+
+    private bool _isDayView;
+    public bool IsDayView
+    {
+        get => _isDayView;
+        set
+        {
+            if (value == _isDayView)
+                return;
+
+            if (value)
+                ShowDay(DefaultDayInCurrentMonth());
+            else
+                ShowMonth(DayVM.SelectedDate);
+        }
+    }
 
     public MainViewModel()
     {
@@ -112,22 +131,51 @@ public partial class MainViewModel : ObservableObject
         DaysInMonth = days;
     }
 
-    [RelayCommand]
-    void ShowPreviousMonth()
+    private void ShowDay(DateOnly date)
     {
-        LoadMonth(CurrentMonth.AddMonths(-1));
+        DayVM.LoadDay(date);
+        SetProperty(ref _isDayView, true, nameof(IsDayView));
+    }
+
+    private void ShowMonth(DateOnly anyDayInMonth)
+    {
+        LoadMonth(anyDayInMonth);
+        SetProperty(ref _isDayView, false, nameof(IsDayView));
+    }
+
+    private DateOnly DefaultDayInCurrentMonth()
+    {
+        var today = DateOnly.FromDateTime(DateTime.Today);
+        bool isCurrentMonth = today.Year == CurrentMonth.Year && today.Month == CurrentMonth.Month;
+        return isCurrentMonth ? today : CurrentMonth;
     }
 
     [RelayCommand]
-    void ShowNextMonth()
+    void ShowPreviousPeriod()
     {
-        LoadMonth(CurrentMonth.AddMonths(1));
+        if (IsDayView)
+            DayVM.LoadDay(DayVM.SelectedDate.AddDays(-1));
+        else
+            LoadMonth(CurrentMonth.AddMonths(-1));
+    }
+
+    [RelayCommand]
+    void ShowNextPeriod()
+    {
+        if (IsDayView)
+            DayVM.LoadDay(DayVM.SelectedDate.AddDays(1));
+        else
+            LoadMonth(CurrentMonth.AddMonths(1));
     }
 
     [RelayCommand]
     void JumpToday()
     {
-        LoadMonth(DateOnly.FromDateTime(DateTime.Today));
+        var today = DateOnly.FromDateTime(DateTime.Today);
+        if (IsDayView)
+            DayVM.LoadDay(today);
+        else
+            LoadMonth(today);
     }
 
     [RelayCommand]
@@ -145,7 +193,7 @@ public partial class MainViewModel : ObservableObject
     [RelayCommand]
     void OpenDayView(CalendarDay day)
     {
-
+        ShowDay(day.Date);
     }
 
     [RelayCommand]
