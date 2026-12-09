@@ -97,11 +97,12 @@ public class SqliteEventRepository: IEventRepository
 
         command.CommandText =
             @"SELECT * FROM events
-            WHERE start_at_utc>=$start_at_utc AND end_at_utc<$end_at_utc;";
-        command.Parameters.AddWithValue("$start_at_utc", fromUtc.ToString("O"));
-        command.Parameters.AddWithValue("$end_at_utc", toExclusiveUtc.ToString("O"));
+            WHERE start_at_utc<$to_utc AND end_at_utc>$from_utc
+            ORDER BY start_at_utc;";
+        command.Parameters.AddWithValue("$from_utc", fromUtc.UtcDateTime.ToString("O"));
+        command.Parameters.AddWithValue("$to_utc", toExclusiveUtc.UtcDateTime.ToString("O"));
 
-        var reader = command.ExecuteReader();
+        using var reader = command.ExecuteReader();
 
         if (reader.HasRows)
         {
