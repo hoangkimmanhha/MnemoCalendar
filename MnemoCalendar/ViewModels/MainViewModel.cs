@@ -134,7 +134,12 @@ public partial class MainViewModel : ObservableObject
     [RelayCommand]
     void CreateEvent(CalendarDay? day)
     {
-
+        var createEventWindow = new CreateWindow
+        {
+            Owner = Application.Current.MainWindow,
+            WindowStartupLocation = WindowStartupLocation.CenterOwner
+        };
+        createEventWindow.ShowDialog();
     }
 
     [RelayCommand]
