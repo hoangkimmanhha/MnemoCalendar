@@ -137,7 +137,8 @@ public partial class MainViewModel : ObservableObject
         var createEventWindow = new CreateWindow
         {
             Owner = Application.Current.MainWindow,
-            WindowStartupLocation = WindowStartupLocation.CenterOwner
+            WindowStartupLocation = WindowStartupLocation.CenterOwner,
+            WindowStyle = WindowStyle.None
         };
         createEventWindow.ShowDialog();
     }
