@@ -1,9 +1,9 @@
-﻿namespace MnemoCalendar.Models;
+namespace MnemoCalendar.Models;
 
 public class CalendarEvent
 {
     /// <summary>
-    /// Leave blank if create new Tag (autoincrement).
+    /// Leave blank if create new Event (autoincrement).
     /// </summary>
     public long Id { get; set; }
     public string Title { get; set; } = string.Empty;
