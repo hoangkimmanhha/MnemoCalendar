@@ -1,0 +1,110 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- Settings Window Shell -->
+    <sys:String x:Key="Str_SettingsTitle">Cài đặt</sys:String>
+    <sys:String x:Key="Str_Nav_Theme">Giao diện</sys:String>
+    <sys:String x:Key="Str_Nav_Language">Ngôn ngữ</sys:String>
+    <sys:String x:Key="Str_Nav_Notification">Thông báo</sys:String>
+    <sys:String x:Key="Str_Nav_Data">Dữ liệu</sys:String>
+    <sys:String x:Key="Str_Nav_About">Giới thiệu</sys:String>
+
+    <sys:String x:Key="Str_Desc_Theme">Tùy chỉnh chế độ sáng/tối, màu nhấn chủ đạo và cỡ chữ trên toàn ứng dụng.</sys:String>
+    <sys:String x:Key="Str_Desc_Language">Chọn ngôn ngữ hiển thị, định dạng giờ và ngày bắt đầu tuần.</sys:String>
+    <sys:String x:Key="Str_Desc_Notification">Thiết lập nhắc nhở sự kiện, âm thanh thông báo và nhạc chuông hệ thống.</sys:String>
+    <sys:String x:Key="Str_Desc_Data">Nhập hoặc xuất dữ liệu lịch để mang sang thiết bị khác</sys:String>
+    <sys:String x:Key="Str_Desc_About">Xem thông tin ứng dụng Mnemo Calendar, công nghệ sử dụng và cấu hình hệ thống.</sys:String>
+
+    <!-- Theme View -->
+    <sys:String x:Key="Str_Theme_ColorMode">Chế độ màu</sys:String>
+    <sys:String x:Key="Str_Theme_ColorModeHint">Chuyển đổi tức thì giữa giao diện Tối và Sáng bằng DynamicResource.</sys:String>
+    <sys:String x:Key="Str_Theme_DarkMode">Chế độ Tối</sys:String>
+    <sys:String x:Key="Str_Theme_LightMode">Chế độ Sáng</sys:String>
+    <sys:String x:Key="Str_Theme_AccentColor">Màu nhấn chủ đạo</sys:String>
+    <sys:String x:Key="Str_Theme_AccentColorHint">Chọn màu nhấn từ bảng màu của Mnemo Calendar.</sys:String>
+    <sys:String x:Key="Str_Theme_TextSize">Cỡ chữ</sys:String>
+    <sys:String x:Key="Str_Theme_TextSizeHint">Điều chỉnh cỡ chữ cơ bản cho các nhãn và điều khiển lịch.</sys:String>
+    <sys:String x:Key="Str_Theme_Preview">Xem trước: Họp nhóm lúc 14:30 — Mnemo Calendar</sys:String>
+    <sys:String x:Key="Str_Theme_Reset">Đặt lại giao diện</sys:String>
+
+    <!-- Language View -->
+    <sys:String x:Key="Str_Lang_DisplayTitle">Ngôn ngữ hiển thị</sys:String>
+    <sys:String x:Key="Str_Lang_DisplayHint">Chuyển đổi ngôn ngữ giao diện tức thì bằng ResourceDictionary và DynamicResource.</sys:String>
+    <sys:String x:Key="Str_Lang_FormatTitle">Định dạng Ngày &amp; Giờ</sys:String>
+    <sys:String x:Key="Str_Lang_FormatHint">Tùy chỉnh cách hiển thị thời gian và ngày đầu tuần trên lịch.</sys:String>
+    <sys:String x:Key="Str_Lang_24Hour">Sử dụng định dạng 24 giờ</sys:String>
+    <sys:String x:Key="Str_Lang_24HourHint">Hiển thị giờ dạng 14:30 thay vì 2:30 PM.</sys:String>
+    <sys:String x:Key="Str_Lang_FirstDay">Ngày bắt đầu tuần</sys:String>
+    <sys:String x:Key="Str_Week_Monday">Thứ Hai</sys:String>
+    <sys:String x:Key="Str_Week_Sunday">Chủ Nhật</sys:String>
+    <sys:String x:Key="Str_Lang_PreviewTitle">Xem trước định dạng</sys:String>
+    <sys:String x:Key="Str_Lang_Reset">Đặt lại ngôn ngữ</sys:String>
+
+    <!-- Notification View -->
+    <sys:String x:Key="Str_Notif_GeneralTitle">Thông báo chung</sys:String>
+    <sys:String x:Key="Str_Notif_GeneralHint">Bật hoặc tắt nhắc nhở desktop cho các sự kiện sắp diễn ra.</sys:String>
+    <sys:String x:Key="Str_Notif_Enable">Bật thông báo trên desktop</sys:String>
+    <sys:String x:Key="Str_Notif_EnableHint">Nhận thông báo Windows Toast trước khi sự kiện bắt đầu.</sys:String>
+    <sys:String x:Key="Str_Notif_Sound">Phát âm thanh thông báo</sys:String>
+    <sys:String x:Key="Str_Notif_SoundHint">Phát nhạc chuông báo thức đã chọn khi có nhắc nhở.</sys:String>
+    <sys:String x:Key="Str_Notif_TimingTitle">Thời gian nhắc nhở</sys:String>
+    <sys:String x:Key="Str_Notif_TimingHint">Chọn thời gian nhắc trước mặc định và thời gian báo lại (Snooze).</sys:String>
+    <sys:String x:Key="Str_Notif_DefaultLead">Nhắc trước sự kiện mặc định</sys:String>
+    <sys:String x:Key="Str_Notif_Snooze">Thời gian báo lại (Snooze)</sys:String>
+    <sys:String x:Key="Str_Rem_5m">Trước 5 phút</sys:String>
+    <sys:String x:Key="Str_Rem_10m">Trước 10 phút</sys:String>
+    <sys:String x:Key="Str_Rem_15m">Trước 15 phút</sys:String>
+    <sys:String x:Key="Str_Rem_30m">Trước 30 phút</sys:String>
+    <sys:String x:Key="Str_Rem_60m">Trước 1 giờ</sys:String>
+    <sys:String x:Key="Str_Snooze_5m">5 phút</sys:String>
+    <sys:String x:Key="Str_Snooze_10m">10 phút</sys:String>
+    <sys:String x:Key="Str_Snooze_15m">15 phút</sys:String>
+    <sys:String x:Key="Str_Snooze_30m">30 phút</sys:String>
+    <sys:String x:Key="Str_Notif_RingtoneTitle">Nhạc chuông &amp; Kiểm thử</sys:String>
+    <sys:String x:Key="Str_Notif_RingtoneHint">Chọn nhạc chuông hệ thống Windows và thử nghiệm thông báo.</sys:String>
+    <sys:String x:Key="Str_Notif_RingtoneLabel">Nhạc chuông hệ thống</sys:String>
+    <sys:String x:Key="Str_Notif_PlayPreview">Nghe thử</sys:String>
+    <sys:String x:Key="Str_Notif_TestToast">Gửi thử Toast</sys:String>
+    <sys:String x:Key="Str_Notif_ClearAll">Hủy lịch nhắc</sys:String>
+    <sys:String x:Key="Str_Notif_Reset">Đặt lại thông báo</sys:String>
+
+    <!-- About View -->
+    <sys:String x:Key="Str_About_StackTitle">Kiến trúc &amp; Kỹ thuật WPF</sys:String>
+    <sys:String x:Key="Str_About_StackHint">Đồ án môn IT008 (Lập trình trực quan) áp dụng MVVM, Data Binding, Template và Đa luồng.</sys:String>
+    <sys:String x:Key="Str_About_TeamTitle">Thông tin đồ án &amp; Nhóm tác giả</sys:String>
+    <sys:String x:Key="Str_About_SystemTitle">Thông tin hệ thống</sys:String>
+    <sys:String x:Key="Str_About_CopyInfo">Sao chép thông tin</sys:String>
+
+    <!-- Status Messages -->
+    <sys:String x:Key="Str_Status_FontSizeUpdated">Đã cập nhật cỡ chữ thành {0} pt.</sys:String>
+    <sys:String x:Key="Str_Status_ThemeSwitched">Đã chuyển sang giao diện {0}.</sys:String>
+    <sys:String x:Key="Str_Status_AccentChanged">Đã đổi màu nhấn thành {0}.</sys:String>
+    <sys:String x:Key="Str_Status_ThemeReset">Đã khôi phục cài đặt giao diện về mặc định.</sys:String>
+
+    <sys:String x:Key="Str_Status_Clock24">Đã chuyển sang định dạng 24 giờ.</sys:String>
+    <sys:String x:Key="Str_Status_Clock12">Đã chuyển sang định dạng 12 giờ (AM/PM).</sys:String>
+    <sys:String x:Key="Str_Status_WeekStartSet">Đã đặt ngày bắt đầu tuần là {0}.</sys:String>
+    <sys:String x:Key="Str_Status_LangSwitched">Đã chuyển ngôn ngữ sang {0} ({1}).</sys:String>
+    <sys:String x:Key="Str_Status_LangReset">Đã khôi phục cài đặt ngôn ngữ về mặc định.</sys:String>
+
+    <sys:String x:Key="Str_Status_NotifEnabled">Đã bật thông báo trên desktop.</sys:String>
+    <sys:String x:Key="Str_Status_NotifPaused">Đã tạm tắt thông báo trên desktop.</sys:String>
+    <sys:String x:Key="Str_Status_SoundOn">Đã bật âm thanh thông báo.</sys:String>
+    <sys:String x:Key="Str_Status_SoundOff">Đã tắt âm thanh thông báo.</sys:String>
+    <sys:String x:Key="Str_Status_ReminderSet">Đã đặt nhắc trước mặc định: {0}.</sys:String>
+    <sys:String x:Key="Str_Status_SnoozeSet">Đã cập nhật thời gian báo lại: {0}.</sys:String>
+    <sys:String x:Key="Str_Status_RingtoneChanged">Đã đổi nhạc chuông thành {0}.</sys:String>
+    <sys:String x:Key="Str_Status_PlayingRingtone">Đang phát thử nhạc chuông: {0}.</sys:String>
+    <sys:String x:Key="Str_Status_RingtoneError">Không thể phát thử nhạc chuông: {0}</sys:String>
+    <sys:String x:Key="Str_Status_TestToastBody">Thông báo thử ({0} · Nhạc chuông: {1})</sys:String>
+    <sys:String x:Key="Str_Status_TestToastSent">Đã gửi thông báo thử tới Windows Action Center.</sys:String>
+    <sys:String x:Key="Str_Status_TestToastError">Không thể gửi thông báo thử: {0}</sys:String>
+    <sys:String x:Key="Str_Status_ClearedScheduled">Đã hủy toàn bộ lịch nhắc nhở trên desktop.</sys:String>
+    <sys:String x:Key="Str_Status_ClearScheduledError">Không thể hủy lịch nhắc nhở: {0}</sys:String>
+    <sys:String x:Key="Str_Status_NotifReset">Đã khôi phục cài đặt thông báo về mặc định.</sys:String>
+
+    <sys:String x:Key="Str_Status_CopiedInfo">Đã sao chép thông tin hệ thống vào clipboard.</sys:String>
+    <sys:String x:Key="Str_Status_CopyError">Không thể sao chép: {0}</sys:String>
+
+</ResourceDictionary>
