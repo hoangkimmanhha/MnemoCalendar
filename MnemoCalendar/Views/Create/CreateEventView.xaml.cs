@@ -1,5 +1,4 @@
 using System.Windows.Controls;
-using MnemoCalendar.ViewModels.Create;
 
 namespace MnemoCalendar.Views.Create;
 

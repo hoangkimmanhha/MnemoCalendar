@@ -50,18 +50,20 @@
     <Grid>
         <TextBox x:Name="InnerTextBox"
                  Text="{Binding Text, RelativeSource={RelativeSource AncestorType=UserControl}, UpdateSourceTrigger=PropertyChanged}"
-                 FontFamily="{StaticResource SystemFont}" FontSize="{DynamicResource FontSizeTitle}" Foreground="{DynamicResource ForegroundColor}"
+                 FontSize="{Binding FontSize, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                 FontFamily="{StaticResource SystemFont}"
+                 Foreground="{DynamicResource ForegroundColor}"
                  Padding="5,6"
                  VerticalContentAlignment="Center"
                  Background="Transparent"/>
         <TextBlock Text="{Binding Placeholder, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                   FontSize="{Binding FontSize, RelativeSource={RelativeSource AncestorType=UserControl}}"
                    Margin="11,0,8,0"
                    VerticalAlignment="Center" HorizontalAlignment="Left"
                    Foreground="Gray"
                    IsHitTestVisible="False">
             <TextBlock.Style>
                 <Style TargetType="TextBlock" BasedOn="{StaticResource NormalTextStyle}">
-                    <Setter Property="FontSize" Value="{DynamicResource FontSizeTitle}"/>
                     <Setter Property="Visibility" Value="Collapsed"/>
                     <Style.Triggers>
                         <DataTrigger Binding="{Binding Text, ElementName=InnerTextBox}" Value="">
