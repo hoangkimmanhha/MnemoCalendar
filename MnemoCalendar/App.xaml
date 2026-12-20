@@ -9,6 +9,7 @@
                 <ResourceDictionary Source="/Resources/Dark.xaml"/>
                 <ResourceDictionary Source="/Resources/System.xaml"/>
                 <ResourceDictionary Source="/Resources/SettingsStyles.xaml"/>
+                <ResourceDictionary Source="/Resources/Strings.en-US.xaml"/>
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Application.Resources>

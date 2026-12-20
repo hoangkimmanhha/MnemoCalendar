@@ -12,10 +12,10 @@
             <!-- Theme Mode Card (2D Graphics preview + RadioButton ControlTemplate) -->
             <Border Style="{StaticResource SettingsCardStyle}">
                 <StackPanel>
-                    <TextBlock Style="{StaticResource SettingsGroupTitleStyle}" Text="Color Mode"/>
+                    <TextBlock Style="{StaticResource SettingsGroupTitleStyle}" Text="{DynamicResource Str_Theme_ColorMode}"/>
                     <TextBlock Style="{StaticResource SettingsHintStyle}"
                                Margin="0,0,0,12"
-                               Text="Switch between Dark and Light themes immediately using dynamic resources."/>
+                               Text="{DynamicResource Str_Theme_ColorModeHint}"/>
 
                     <UniformGrid Columns="2">
                         <!-- Dark Theme Card -->
@@ -72,7 +72,7 @@
                                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                                 <iconPacks:PackIconMaterial Kind="WeatherNight" Width="16" Height="16"
                                                                             Foreground="{DynamicResource ForegroundColor}" Margin="0,0,8,0"/>
-                                                <TextBlock Style="{StaticResource SettingsLabelStyle}" Text="Dark Mode" FontWeight="SemiBold"/>
+                                                <TextBlock Style="{StaticResource SettingsLabelStyle}" Text="{DynamicResource Str_Theme_DarkMode}" FontWeight="SemiBold"/>
                                             </StackPanel>
                                         </StackPanel>
                                     </Border>
@@ -144,7 +144,7 @@
                                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                                 <iconPacks:PackIconMaterial Kind="WhiteBalanceSunny" Width="16" Height="16"
                                                                             Foreground="{DynamicResource ForegroundColor}" Margin="0,0,8,0"/>
-                                                <TextBlock Style="{StaticResource SettingsLabelStyle}" Text="Light Mode" FontWeight="SemiBold"/>
+                                                <TextBlock Style="{StaticResource SettingsLabelStyle}" Text="{DynamicResource Str_Theme_LightMode}" FontWeight="SemiBold"/>
                                             </StackPanel>
                                         </StackPanel>
                                     </Border>
@@ -169,7 +169,7 @@
             <Border Style="{StaticResource SettingsCardStyle}">
                 <StackPanel>
                     <DockPanel LastChildFill="False" Margin="0,0,0,6">
-                        <TextBlock Style="{StaticResource SettingsGroupTitleStyle}" Text="Accent Color" DockPanel.Dock="Left" Margin="0"/>
+                        <TextBlock Style="{StaticResource SettingsGroupTitleStyle}" Text="{DynamicResource Str_Theme_AccentColor}" DockPanel.Dock="Left" Margin="0"/>
                         <TextBlock Style="{StaticResource SettingsHintStyle}"
                                    Text="{Binding SelectedAccentHex}"
                                    VerticalAlignment="Center"
@@ -177,7 +177,7 @@
                     </DockPanel>
                     <TextBlock Style="{StaticResource SettingsHintStyle}"
                                Margin="0,0,0,12"
-                               Text="Pick a primary accent color from the Mnemo Calendar palette."/>
+                               Text="{DynamicResource Str_Theme_AccentColorHint}"/>
 
                     <ItemsControl ItemsSource="{Binding AccentColors}">
                         <ItemsControl.ItemsPanel>
@@ -227,7 +227,7 @@
             <Border Style="{StaticResource SettingsCardStyle}">
                 <StackPanel>
                     <DockPanel LastChildFill="False" Margin="0,0,0,6">
-                        <TextBlock Style="{StaticResource SettingsGroupTitleStyle}" Text="Text Size" DockPanel.Dock="Left" Margin="0"/>
+                        <TextBlock Style="{StaticResource SettingsGroupTitleStyle}" Text="{DynamicResource Str_Theme_TextSize}" DockPanel.Dock="Left" Margin="0"/>
                         <TextBlock Style="{StaticResource SettingsLabelStyle}"
                                    Text="{Binding FontSizeRegular, StringFormat={}{0:0} pt}"
                                    FontWeight="SemiBold"
@@ -236,7 +236,7 @@
                     </DockPanel>
                     <TextBlock Style="{StaticResource SettingsHintStyle}"
                                Margin="0,0,0,10"
-                               Text="Adjust regular text size used across labels and calendar controls."/>
+                               Text="{DynamicResource Str_Theme_TextSizeHint}"/>
 
                     <Slider Minimum="12" Maximum="24"
                             TickFrequency="2"
@@ -250,7 +250,7 @@
                             CornerRadius="6"
                             Padding="12,8"
                             Margin="0,12,0,0">
-                        <TextBlock Text="Preview: Team meeting at 14:30 — Mnemo Calendar"
+                        <TextBlock Text="{DynamicResource Str_Theme_Preview}"
                                    FontFamily="{StaticResource SystemFont}"
                                    FontSize="{Binding FontSizeRegular}"
                                    Foreground="{DynamicResource ForegroundColor}"
@@ -268,7 +268,7 @@
                            DockPanel.Dock="Left"/>
                 <Button Style="{StaticResource SettingsActionButtonStyle}"
                         Command="{Binding ResetThemeCommand}"
-                        Content="Reset Theme"
+                        Content="{DynamicResource Str_Theme_Reset}"
                         DockPanel.Dock="Right"/>
             </DockPanel>
         </StackPanel>

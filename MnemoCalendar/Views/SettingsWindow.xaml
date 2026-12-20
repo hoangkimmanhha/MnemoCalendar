@@ -11,18 +11,21 @@
         xmlns:local="clr-namespace:MnemoCalendar.Views"
         mc:Ignorable="d"
         WindowStartupLocation="CenterOwner"
-        Title="Settings" MinHeight="480" MinWidth="760"
+        Title="{DynamicResource Str_SettingsTitle}" MinHeight="480" MinWidth="760"
         Icon="/Assets/Media/icon.png"
-        Height="540" Width="820">
+        Height="560" Width="840">
     <Window.Resources>
         <DataTemplate DataType="{x:Type vm:ThemeViewModel}">
             <views:ThemeView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:LanguageViewModel}">
+            <views:LanguageView/>
         </DataTemplate>
     </Window.Resources>
 
     <DockPanel Background="{DynamicResource BackgroundColor}"
                LastChildFill="True">
-        <Grid DockPanel.Dock="Top" Height="60" Background="{DynamicResource TopBarGradientBackground}">
+        <Grid DockPanel.Dock="Top" Height="68" Background="{DynamicResource TopBarGradientBackground}">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="200"/>
                 <ColumnDefinition Width="*"/>
@@ -45,12 +48,14 @@
                            HorizontalAlignment="Left"
                            Text="Version 1.0.0"/>
             </StackPanel>
-            <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="12,0,0,0">
+            <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="16,0,16,0">
                 <TextBlock Style="{StaticResource SettingsSectionTitleStyle}"
                            Text="{Binding CurrentSectionName}"
+                           Margin="0,0,0,2"
                            VerticalAlignment="Center" HorizontalAlignment="Left"/>
                 <TextBlock Style="{StaticResource SettingsSectionSubtitleStyle}"
                            Text="{Binding SectionDescription}"
+                           Margin="0"
                            VerticalAlignment="Center" HorizontalAlignment="Left"/>
             </StackPanel>
         </Grid>
@@ -66,7 +71,7 @@
                         <iconPacks:PackIconMaterial Kind="Brightness6"
                                                     Width="20" Height="20"
                                                     Margin="0,0,10,0"/>
-                        <TextBlock Text="Theme" FontSize="14"/>
+                        <TextBlock Text="{DynamicResource Str_Nav_Theme}" FontSize="14"/>
                     </StackPanel>
                 </RadioButton>
 
@@ -79,7 +84,7 @@
                         <iconPacks:PackIconMaterial Kind="Translate"
                                                     Width="20" Height="20"
                                                     Margin="0,0,10,0"/>
-                        <TextBlock Text="Language" FontSize="14"/>
+                        <TextBlock Text="{DynamicResource Str_Nav_Language}" FontSize="14"/>
                     </StackPanel>
                 </RadioButton>
 
@@ -92,7 +97,7 @@
                         <iconPacks:PackIconMaterial Kind="BellRingOutline"
                                                     Width="20" Height="20"
                                                     Margin="0,0,10,0"/>
-                        <TextBlock Text="Notifications" FontSize="14"/>
+                        <TextBlock Text="{DynamicResource Str_Nav_Notification}" FontSize="14"/>
                     </StackPanel>
                 </RadioButton>
 
@@ -105,7 +110,7 @@
                         <iconPacks:PackIconMaterial Kind="DatabaseCogOutline"
                                                     Width="20" Height="20"
                                                     Margin="0,0,10,0"/>
-                        <TextBlock Text="Data" FontSize="14"/>
+                        <TextBlock Text="{DynamicResource Str_Nav_Data}" FontSize="14"/>
                     </StackPanel>
                 </RadioButton>
 
@@ -118,7 +123,7 @@
                         <iconPacks:PackIconMaterial Kind="InformationOutline"
                                                     Width="20" Height="20"
                                                     Margin="0,0,10,0"/>
-                        <TextBlock Text="About" FontSize="14"/>
+                        <TextBlock Text="{DynamicResource Str_Nav_About}" FontSize="14"/>
                     </StackPanel>
                 </RadioButton>
             </StackPanel>
