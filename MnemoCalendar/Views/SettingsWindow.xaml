@@ -21,6 +21,12 @@
         <DataTemplate DataType="{x:Type vm:LanguageViewModel}">
             <views:LanguageView/>
         </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:NotificationViewModel}">
+            <views:NotificationView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:AboutViewModel}">
+            <views:AboutView/>
+        </DataTemplate>
     </Window.Resources>
 
     <DockPanel Background="{DynamicResource BackgroundColor}"

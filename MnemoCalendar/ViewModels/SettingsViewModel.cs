@@ -12,6 +12,8 @@ public partial class SettingsViewModel : ObservableObject
     private AppSettings _settings;
     private readonly ThemeViewModel _themeVM;
     private readonly LanguageViewModel _languageVM;
+    private readonly NotificationViewModel _notificationVM;
+    private readonly AboutViewModel _aboutVM;
 
     private string _activeSectionKey = "Theme";
 
@@ -31,6 +33,8 @@ public partial class SettingsViewModel : ObservableObject
 
         _themeVM = new ThemeViewModel(_settings, SaveSettings);
         _languageVM = new LanguageViewModel(_settings, SaveSettings, OnLanguageChanged);
+        _notificationVM = new NotificationViewModel(_settings, SaveSettings);
+        _aboutVM = new AboutViewModel(_settingsService.GetSettingsFilePath());
 
         CurrentSectionViewModel = _themeVM;
         RefreshSectionHeader();
@@ -44,6 +48,7 @@ public partial class SettingsViewModel : ObservableObject
     private void OnLanguageChanged()
     {
         _languageVM.RefreshLocalizedOptions();
+        _notificationVM.RefreshLocalizedOptions();
         RefreshSectionHeader();
     }
 
@@ -78,6 +83,8 @@ public partial class SettingsViewModel : ObservableObject
         {
             "Theme" => _themeVM,
             "Language" => _languageVM,
+            "Notification" => _notificationVM,
+            "About" => _aboutVM,
             _ => _themeVM
         };
 

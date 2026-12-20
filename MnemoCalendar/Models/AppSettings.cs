@@ -11,4 +11,5 @@ public class AppSettings
     public string LanguageCode { get; set; } = "en-US";
     public bool Use24HourFormat { get; set; } = true;
     public string FirstDayOfWeek { get; set; } = "Monday";
+
 }

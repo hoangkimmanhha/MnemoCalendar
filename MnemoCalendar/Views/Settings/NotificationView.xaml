@@ -1,0 +1,158 @@
+<UserControl x:Class="MnemoCalendar.Views.Settings.NotificationView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+             mc:Ignorable="d"
+             d:DesignHeight="520" d:DesignWidth="620">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="24,20">
+            <!-- General Alerts Card -->
+            <Border Style="{StaticResource SettingsCardStyle}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource SettingsGroupTitleStyle}"
+                               Text="{DynamicResource Str_Notif_GeneralTitle}"/>
+                    <TextBlock Style="{StaticResource SettingsHintStyle}"
+                               Margin="0,0,0,14"
+                               Text="{DynamicResource Str_Notif_GeneralHint}"/>
+
+                    <DockPanel LastChildFill="True" Margin="0,0,0,14">
+                        <CheckBox Style="{StaticResource SettingsToggleSwitchStyle}"
+                                  IsChecked="{Binding NotificationsEnabled, Mode=TwoWay}"
+                                  DockPanel.Dock="Right"/>
+                        <StackPanel Margin="0,0,12,0">
+                            <TextBlock Style="{StaticResource SettingsLabelStyle}"
+                                       Text="{DynamicResource Str_Notif_Enable}"/>
+                            <TextBlock Style="{StaticResource SettingsHintStyle}"
+                                       Text="{DynamicResource Str_Notif_EnableHint}"/>
+                        </StackPanel>
+                    </DockPanel>
+
+                    <Border Height="1" Background="{DynamicResource DividerColor}" Margin="0,0,0,14"/>
+
+                    <DockPanel LastChildFill="True">
+                        <CheckBox Style="{StaticResource SettingsToggleSwitchStyle}"
+                                  IsChecked="{Binding NotificationSoundEnabled, Mode=TwoWay}"
+                                  IsEnabled="{Binding NotificationsEnabled}"
+                                  DockPanel.Dock="Right"/>
+                        <StackPanel Margin="0,0,12,0">
+                            <TextBlock Style="{StaticResource SettingsLabelStyle}"
+                                       Text="{DynamicResource Str_Notif_Sound}"/>
+                            <TextBlock Style="{StaticResource SettingsHintStyle}"
+                                       Text="{DynamicResource Str_Notif_SoundHint}"/>
+                        </StackPanel>
+                    </DockPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Reminder Timing Card -->
+            <Border Style="{StaticResource SettingsCardStyle}"
+                    IsEnabled="{Binding NotificationsEnabled}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource SettingsGroupTitleStyle}"
+                               Text="{DynamicResource Str_Notif_TimingTitle}"/>
+                    <TextBlock Style="{StaticResource SettingsHintStyle}"
+                               Margin="0,0,0,14"
+                               Text="{DynamicResource Str_Notif_TimingHint}"/>
+
+                    <DockPanel LastChildFill="True" Margin="0,0,0,12">
+                        <ComboBox Style="{StaticResource SettingsComboBoxStyle}"
+                                  ItemsSource="{Binding ReminderOptions}"
+                                  DisplayMemberPath="Label"
+                                  SelectedItem="{Binding SelectedReminderOption, Mode=TwoWay}"
+                                  DockPanel.Dock="Right"/>
+                        <TextBlock Style="{StaticResource SettingsLabelStyle}"
+                                   Text="{DynamicResource Str_Notif_DefaultLead}"/>
+                    </DockPanel>
+
+                    <DockPanel LastChildFill="True">
+                        <ComboBox Style="{StaticResource SettingsComboBoxStyle}"
+                                  ItemsSource="{Binding SnoozeOptions}"
+                                  DisplayMemberPath="Label"
+                                  SelectedItem="{Binding SelectedSnoozeOption, Mode=TwoWay}"
+                                  DockPanel.Dock="Right"/>
+                        <TextBlock Style="{StaticResource SettingsLabelStyle}"
+                                   Text="{DynamicResource Str_Notif_Snooze}"/>
+                    </DockPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Ringtone & Diagnostics Card -->
+            <Border Style="{StaticResource SettingsCardStyle}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource SettingsGroupTitleStyle}"
+                               Text="{DynamicResource Str_Notif_RingtoneTitle}"/>
+                    <TextBlock Style="{StaticResource SettingsHintStyle}"
+                               Margin="0,0,0,14"
+                               Text="{DynamicResource Str_Notif_RingtoneHint}"/>
+
+                    <DockPanel LastChildFill="True" Margin="0,0,0,14">
+                        <ComboBox Style="{StaticResource SettingsComboBoxStyle}"
+                                  ItemsSource="{Binding AvailableRingtones}"
+                                  SelectedItem="{Binding SelectedRingtone, Mode=TwoWay}"
+                                  IsEnabled="{Binding NotificationsEnabled}"
+                                  DockPanel.Dock="Right"/>
+                        <TextBlock Style="{StaticResource SettingsLabelStyle}"
+                                   Text="{DynamicResource Str_Notif_RingtoneLabel}"/>
+                    </DockPanel>
+
+                    <WrapPanel Orientation="Horizontal">
+                        <Button Style="{StaticResource SettingsPrimaryButtonStyle}"
+                                Command="{Binding TestRingtoneCommand}"
+                                Margin="0,0,10,8">
+                            <StackPanel Orientation="Horizontal">
+                                <iconPacks:PackIconMaterial Kind="VolumeHigh" Width="15" Height="15"
+                                                            VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                <TextBlock Text="{DynamicResource Str_Notif_PlayPreview}" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button Style="{StaticResource SettingsActionButtonStyle}"
+                                Command="{Binding SendTestNotificationCommand}"
+                                Margin="0,0,10,8">
+                            <StackPanel Orientation="Horizontal">
+                                <iconPacks:PackIconMaterial Kind="BellAlertOutline" Width="15" Height="15"
+                                                            VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                <TextBlock Text="{DynamicResource Str_Notif_TestToast}" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button Style="{StaticResource SettingsActionButtonStyle}"
+                                Command="{Binding ClearScheduledCommand}"
+                                Margin="0,0,0,8">
+                            <StackPanel Orientation="Horizontal">
+                                <iconPacks:PackIconMaterial Kind="BellOffOutline" Width="15" Height="15"
+                                                            VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                <TextBlock Text="{DynamicResource Str_Notif_ClearAll}" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Footer -->
+            <DockPanel LastChildFill="False" Margin="0,4,0,0">
+                <TextBlock Text="{Binding StatusMessage}"
+                           VerticalAlignment="Center"
+                           DockPanel.Dock="Left">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock" BasedOn="{StaticResource SettingsHintStyle}">
+                            <Setter Property="Foreground" Value="{DynamicResource SuccessColor}"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsErrorStatus}" Value="True">
+                                    <Setter Property="Foreground" Value="{DynamicResource DangerColor}"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+
+                <Button Style="{StaticResource SettingsActionButtonStyle}"
+                        Command="{Binding ResetNotificationsCommand}"
+                        Content="{DynamicResource Str_Notif_Reset}"
+                        DockPanel.Dock="Right"/>
+            </DockPanel>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
