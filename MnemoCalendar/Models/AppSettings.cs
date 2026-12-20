@@ -12,10 +12,4 @@ public class AppSettings
     public bool Use24HourFormat { get; set; } = true;
     public string FirstDayOfWeek { get; set; } = "Monday";
 
-    // Notification settings
-    public bool NotificationsEnabled { get; set; } = true;
-    public bool NotificationSoundEnabled { get; set; } = true;
-    public int DefaultReminderMinutes { get; set; } = 10;
-    public int SnoozeMinutes { get; set; } = 10;
-    public string Ringtone { get; set; } = "Alarm";
 }
