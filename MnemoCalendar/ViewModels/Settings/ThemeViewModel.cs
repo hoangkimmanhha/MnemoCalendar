@@ -72,7 +72,9 @@ public partial class ThemeViewModel : ObservableObject
         _settings.FontSizeRegular = value;
         ThemeService.ApplyFontSize(value);
         _saveCallback();
-        StatusMessage = $"Font size updated to {value:0} pt.";
+        StatusMessage = string.Format(
+            LanguageService.GetString("Str_Status_FontSizeUpdated", "Font size updated to {0} pt."),
+            $"{value:0}");
     }
 
     [RelayCommand]
@@ -88,7 +90,12 @@ public partial class ThemeViewModel : ObservableObject
         ThemeService.ApplyAccentColor(SelectedAccentHex);
         _saveCallback();
 
-        StatusMessage = $"Switched to {themeMode} theme.";
+        string themeDisplay = string.Equals(themeMode, "Light", StringComparison.OrdinalIgnoreCase)
+            ? LanguageService.GetString("Str_Theme_LightMode", "Light")
+            : LanguageService.GetString("Str_Theme_DarkMode", "Dark");
+        StatusMessage = string.Format(
+            LanguageService.GetString("Str_Status_ThemeSwitched", "Switched to {0} theme."),
+            themeDisplay);
     }
 
     [RelayCommand]
@@ -104,7 +111,9 @@ public partial class ThemeViewModel : ObservableObject
         ThemeService.ApplyAccentColor(option.Hex);
         _saveCallback();
 
-        StatusMessage = $"Accent color changed to {option.Name}.";
+        StatusMessage = string.Format(
+            LanguageService.GetString("Str_Status_AccentChanged", "Accent color changed to {0}."),
+            option.Name);
     }
 
     [RelayCommand]
@@ -125,7 +134,7 @@ public partial class ThemeViewModel : ObservableObject
         ThemeService.ApplySettings(_settings);
         _saveCallback();
 
-        StatusMessage = "Theme settings restored to defaults.";
+        StatusMessage = LanguageService.GetString("Str_Status_ThemeReset", "Theme settings restored to defaults.");
     }
 
     private void UpdateAccentSelectionState(string hex)

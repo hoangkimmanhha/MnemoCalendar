@@ -1,0 +1,110 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- Settings Window Shell -->
+    <sys:String x:Key="Str_SettingsTitle">Settings</sys:String>
+    <sys:String x:Key="Str_Nav_Theme">Theme</sys:String>
+    <sys:String x:Key="Str_Nav_Language">Language</sys:String>
+    <sys:String x:Key="Str_Nav_Notification">Notifications</sys:String>
+    <sys:String x:Key="Str_Nav_Data">Data</sys:String>
+    <sys:String x:Key="Str_Nav_About">About</sys:String>
+
+    <sys:String x:Key="Str_Desc_Theme">Customize color mode, primary accent color, and text scale across Mnemo Calendar.</sys:String>
+    <sys:String x:Key="Str_Desc_Language">Choose display language, time format, and week start day.</sys:String>
+    <sys:String x:Key="Str_Desc_Notification">Configure event reminders, notification sounds, and system ringtones.</sys:String>
+    <sys:String x:Key="Str_Desc_Data">Import or Export your calendar data to bring to another devices</sys:String>
+    <sys:String x:Key="Str_Desc_About">Learn more about Mnemo Calendar, technology stack, and system details.</sys:String>
+
+    <!-- Theme View -->
+    <sys:String x:Key="Str_Theme_ColorMode">Color Mode</sys:String>
+    <sys:String x:Key="Str_Theme_ColorModeHint">Switch between Dark and Light themes immediately using dynamic resources.</sys:String>
+    <sys:String x:Key="Str_Theme_DarkMode">Dark Mode</sys:String>
+    <sys:String x:Key="Str_Theme_LightMode">Light Mode</sys:String>
+    <sys:String x:Key="Str_Theme_AccentColor">Accent Color</sys:String>
+    <sys:String x:Key="Str_Theme_AccentColorHint">Pick a primary accent color from the Mnemo Calendar palette.</sys:String>
+    <sys:String x:Key="Str_Theme_TextSize">Text Size</sys:String>
+    <sys:String x:Key="Str_Theme_TextSizeHint">Adjust regular text size used across labels and calendar controls.</sys:String>
+    <sys:String x:Key="Str_Theme_Preview">Preview: Team meeting at 14:30 — Mnemo Calendar</sys:String>
+    <sys:String x:Key="Str_Theme_Reset">Reset Theme</sys:String>
+
+    <!-- Language View -->
+    <sys:String x:Key="Str_Lang_DisplayTitle">Display Language</sys:String>
+    <sys:String x:Key="Str_Lang_DisplayHint">Switch the interface language immediately using DynamicResource dictionaries.</sys:String>
+    <sys:String x:Key="Str_Lang_FormatTitle">Date &amp; Time Preferences</sys:String>
+    <sys:String x:Key="Str_Lang_FormatHint">Control how time and calendar weeks are formatted.</sys:String>
+    <sys:String x:Key="Str_Lang_24Hour">Use 24-hour clock format</sys:String>
+    <sys:String x:Key="Str_Lang_24HourHint">Show times as 14:30 instead of 2:30 PM.</sys:String>
+    <sys:String x:Key="Str_Lang_FirstDay">First day of week</sys:String>
+    <sys:String x:Key="Str_Week_Monday">Monday</sys:String>
+    <sys:String x:Key="Str_Week_Sunday">Sunday</sys:String>
+    <sys:String x:Key="Str_Lang_PreviewTitle">Live Format Preview</sys:String>
+    <sys:String x:Key="Str_Lang_Reset">Reset Language</sys:String>
+
+    <!-- Notification View -->
+    <sys:String x:Key="Str_Notif_GeneralTitle">General Alerts</sys:String>
+    <sys:String x:Key="Str_Notif_GeneralHint">Control whether Mnemo Calendar sends desktop reminders for upcoming events.</sys:String>
+    <sys:String x:Key="Str_Notif_Enable">Enable desktop notifications</sys:String>
+    <sys:String x:Key="Str_Notif_EnableHint">Receive Windows Toast reminders before scheduled events start.</sys:String>
+    <sys:String x:Key="Str_Notif_Sound">Play notification sound</sys:String>
+    <sys:String x:Key="Str_Notif_SoundHint">Play the selected alarm ringtone when a reminder appears.</sys:String>
+    <sys:String x:Key="Str_Notif_TimingTitle">Reminder Timing</sys:String>
+    <sys:String x:Key="Str_Notif_TimingHint">Choose default lead time and snooze duration for new reminders.</sys:String>
+    <sys:String x:Key="Str_Notif_DefaultLead">Default reminder before event</sys:String>
+    <sys:String x:Key="Str_Notif_Snooze">Snooze duration</sys:String>
+    <sys:String x:Key="Str_Rem_5m">5 minutes before</sys:String>
+    <sys:String x:Key="Str_Rem_10m">10 minutes before</sys:String>
+    <sys:String x:Key="Str_Rem_15m">15 minutes before</sys:String>
+    <sys:String x:Key="Str_Rem_30m">30 minutes before</sys:String>
+    <sys:String x:Key="Str_Rem_60m">1 hour before</sys:String>
+    <sys:String x:Key="Str_Snooze_5m">5 minutes</sys:String>
+    <sys:String x:Key="Str_Snooze_10m">10 minutes</sys:String>
+    <sys:String x:Key="Str_Snooze_15m">15 minutes</sys:String>
+    <sys:String x:Key="Str_Snooze_30m">30 minutes</sys:String>
+    <sys:String x:Key="Str_Notif_RingtoneTitle">Ringtone &amp; Diagnostics</sys:String>
+    <sys:String x:Key="Str_Notif_RingtoneHint">Select a Windows system ringtone and test desktop notifications.</sys:String>
+    <sys:String x:Key="Str_Notif_RingtoneLabel">System ringtone</sys:String>
+    <sys:String x:Key="Str_Notif_PlayPreview">Play Preview</sys:String>
+    <sys:String x:Key="Str_Notif_TestToast">Send Test Toast</sys:String>
+    <sys:String x:Key="Str_Notif_ClearAll">Clear Scheduled</sys:String>
+    <sys:String x:Key="Str_Notif_Reset">Reset Notifications</sys:String>
+
+    <!-- About View -->
+    <sys:String x:Key="Str_About_StackTitle">Architecture &amp; WPF Techniques</sys:String>
+    <sys:String x:Key="Str_About_StackHint">Built for IT008 (Visual Programming) following MVVM, Data Binding, Templates, and Multithreading best practices.</sys:String>
+    <sys:String x:Key="Str_About_TeamTitle">Project &amp; Authors</sys:String>
+    <sys:String x:Key="Str_About_SystemTitle">System Information</sys:String>
+    <sys:String x:Key="Str_About_CopyInfo">Copy System Info</sys:String>
+
+    <!-- Status Messages -->
+    <sys:String x:Key="Str_Status_FontSizeUpdated">Font size updated to {0} pt.</sys:String>
+    <sys:String x:Key="Str_Status_ThemeSwitched">Switched to {0} theme.</sys:String>
+    <sys:String x:Key="Str_Status_AccentChanged">Accent color changed to {0}.</sys:String>
+    <sys:String x:Key="Str_Status_ThemeReset">Theme settings restored to defaults.</sys:String>
+
+    <sys:String x:Key="Str_Status_Clock24">Switched to 24-hour clock format.</sys:String>
+    <sys:String x:Key="Str_Status_Clock12">Switched to 12-hour (AM/PM) clock format.</sys:String>
+    <sys:String x:Key="Str_Status_WeekStartSet">First day of week set to {0}.</sys:String>
+    <sys:String x:Key="Str_Status_LangSwitched">Language switched to {0} ({1}).</sys:String>
+    <sys:String x:Key="Str_Status_LangReset">Language &amp; regional settings restored to defaults.</sys:String>
+
+    <sys:String x:Key="Str_Status_NotifEnabled">Desktop notifications enabled.</sys:String>
+    <sys:String x:Key="Str_Status_NotifPaused">Desktop notifications paused.</sys:String>
+    <sys:String x:Key="Str_Status_SoundOn">Notification sound turned on.</sys:String>
+    <sys:String x:Key="Str_Status_SoundOff">Notification sound muted.</sys:String>
+    <sys:String x:Key="Str_Status_ReminderSet">Default reminder set to {0}.</sys:String>
+    <sys:String x:Key="Str_Status_SnoozeSet">Snooze duration updated to {0}.</sys:String>
+    <sys:String x:Key="Str_Status_RingtoneChanged">Ringtone changed to {0}.</sys:String>
+    <sys:String x:Key="Str_Status_PlayingRingtone">Playing ringtone preview: {0}.</sys:String>
+    <sys:String x:Key="Str_Status_RingtoneError">Unable to play ringtone preview: {0}</sys:String>
+    <sys:String x:Key="Str_Status_TestToastBody">Test reminder ({0} · Ringtone: {1})</sys:String>
+    <sys:String x:Key="Str_Status_TestToastSent">Test notification sent to Windows Action Center.</sys:String>
+    <sys:String x:Key="Str_Status_TestToastError">Unable to send test notification: {0}</sys:String>
+    <sys:String x:Key="Str_Status_ClearedScheduled">All scheduled desktop reminders have been cleared.</sys:String>
+    <sys:String x:Key="Str_Status_ClearScheduledError">Unable to clear scheduled reminders: {0}</sys:String>
+    <sys:String x:Key="Str_Status_NotifReset">Notification preferences restored to defaults.</sys:String>
+
+    <sys:String x:Key="Str_Status_CopiedInfo">System information copied to clipboard.</sys:String>
+    <sys:String x:Key="Str_Status_CopyError">Unable to copy: {0}</sys:String>
+
+</ResourceDictionary>
