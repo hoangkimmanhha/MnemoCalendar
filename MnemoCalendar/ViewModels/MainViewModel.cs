@@ -182,19 +182,37 @@ public partial class MainViewModel : ObservableObject
     [RelayCommand]
     void CreateEvent(CalendarDay? day)
     {
-
-    }
-
-    [RelayCommand]
-    void CreateTag()
-    {
-
+        var createEventWindow = new CreateWindow(day?.Date, "Event")
+        {
+            Owner = Application.Current.MainWindow,
+            WindowStartupLocation = WindowStartupLocation.CenterOwner,
+            WindowStyle = WindowStyle.None,
+        };
+        createEventWindow.ShowDialog();
     }
 
     [RelayCommand]
     void CreateReminder(CalendarDay? day)
     {
+        var createEventWindow = new CreateWindow(day?.Date, "Reminder")
+        {
+            Owner = Application.Current.MainWindow,
+            WindowStartupLocation = WindowStartupLocation.CenterOwner,
+            WindowStyle = WindowStyle.None,
+        };
+        createEventWindow.ShowDialog();
+    }
 
+    [RelayCommand]
+    void CreateTag()
+    {
+        var createWindow = new CreateWindow(null, "Tag")
+        {
+            Owner = Application.Current.MainWindow,
+            WindowStartupLocation = WindowStartupLocation.CenterOwner,
+            WindowStyle = WindowStyle.None,
+        };
+        createWindow.ShowDialog();
     }
 
     [RelayCommand]

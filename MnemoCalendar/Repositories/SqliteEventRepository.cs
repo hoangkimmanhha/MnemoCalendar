@@ -26,15 +26,14 @@ public class SqliteEventRepository: IEventRepository
         using var command = connection.CreateCommand();
 
         command.CommandText =
-            @"INSERT INTO events(title, description, location, start_at_utc, end_at_utc, color_hex, created_at_utc, updated_at_utc, reminder_minute)
-            VALUES ($title, $description, $location, $start_at_utc, $end_at_utc, $color_hex, $created_at_utc, $updated_at_utc, $reminder_minute);
+            @"INSERT INTO events(title, description, location, start_at_utc, end_at_utc, created_at_utc, updated_at_utc, reminder_minute)
+            VALUES ($title, $description, $location, $start_at_utc, $end_at_utc, $created_at_utc, $updated_at_utc, $reminder_minute);
             SELECT last_insert_rowid();";
         command.Parameters.AddWithValue("$title", calendarEvent.Title);
         command.Parameters.AddWithValue("$description", calendarEvent.Description ?? (object)DBNull.Value);
         command.Parameters.AddWithValue("$location", calendarEvent.Location ?? (object)DBNull.Value);
         command.Parameters.AddWithValue("$start_at_utc", calendarEvent.StartAt.UtcDateTime.ToString("O"));
-        command.Parameters.AddWithValue("$end_at_utc", calendarEvent.EndAt.UtcDateTime.ToString("O"));
-        command.Parameters.AddWithValue("$color_hex", calendarEvent.ColorHex ?? (object)DBNull.Value);
+        command.Parameters.AddWithValue("$end_at_utc", (object?)calendarEvent.EndAt?.UtcDateTime.ToString("O") ?? DBNull.Value);
         command.Parameters.AddWithValue("$created_at_utc", DateTimeOffset.Now.UtcDateTime.ToString("O"));
         command.Parameters.AddWithValue("$updated_at_utc", DateTimeOffset.Now.UtcDateTime.ToString("O"));
         command.Parameters.AddWithValue("$reminder_minute", calendarEvent.ReminderMinute ?? (object)DBNull.Value);
@@ -51,7 +50,7 @@ public class SqliteEventRepository: IEventRepository
 
         command.CommandText =
             @"SELECT id, title, description, location, start_at_utc, end_at_utc,
-                    color_hex, created_at_utc, updated_at_utc, reminder_minute
+                    created_at_utc, updated_at_utc, reminder_minute
             FROM events
             WHERE id=$id";
         command.Parameters.AddWithValue("$id", id);
@@ -74,17 +73,15 @@ public class SqliteEventRepository: IEventRepository
                 CultureInfo.InvariantCulture,
                 DateTimeStyles.RoundtripKind).ToLocalTime(),
 
-                ColorHex = reader.IsDBNull(6) == false ? reader.GetString(6) : "",
-
-                CreatedAtUtc = DateTimeOffset.Parse(reader.GetString(7),
+                CreatedAtUtc = DateTimeOffset.Parse(reader.GetString(6),
                 CultureInfo.InvariantCulture,
                 DateTimeStyles.RoundtripKind),
 
-                UpdatedAtUtc = DateTimeOffset.Parse(reader.GetString(8),
+                UpdatedAtUtc = DateTimeOffset.Parse(reader.GetString(7),
                 CultureInfo.InvariantCulture,
                 DateTimeStyles.RoundtripKind),
 
-                ReminderMinute = reader.IsDBNull(9) == false ? reader.GetInt32(9) : null
+                ReminderMinute = reader.IsDBNull(8) == false ? reader.GetInt32(8) : null
             };
         } else return null;
     }
@@ -97,49 +94,57 @@ public class SqliteEventRepository: IEventRepository
 
         command.CommandText =
             @"SELECT * FROM events
-            WHERE start_at_utc<$to_utc AND end_at_utc>$from_utc
-            ORDER BY start_at_utc;";
+          WHERE start_at_utc < $to_exclusive_utc
+            AND (
+                (end_at_utc IS NULL AND start_at_utc >= $from_utc)
+                OR end_at_utc > $from_utc
+            );";
+
         command.Parameters.AddWithValue("$from_utc", fromUtc.UtcDateTime.ToString("O"));
-        command.Parameters.AddWithValue("$to_utc", toExclusiveUtc.UtcDateTime.ToString("O"));
+        command.Parameters.AddWithValue("$to_exclusive_utc", toExclusiveUtc.UtcDateTime.ToString("O"));
 
         using var reader = command.ExecuteReader();
 
-        if (reader.HasRows)
+        if (!reader.HasRows)
+            return null;
+
+        var result = new List<CalendarEvent>();
+        while (reader.Read())
         {
-            var result = new List<CalendarEvent>();
-            while (reader.Read())
+            result.Add(new CalendarEvent
             {
-                result.Add(new CalendarEvent
-                {
-                    Id = reader.GetInt32(0),
-                    Title = reader.GetString(1),
-                    Description = reader.IsDBNull(2) == false ? reader.GetString(2) : "",
-                    Location = reader.IsDBNull(3) == false ? reader.GetString(3) : "",
+                Id = reader.GetInt32(0),
+                Title = reader.GetString(1),
+                Description = !reader.IsDBNull(2) ? reader.GetString(2) : "",
+                Location = !reader.IsDBNull(3) ? reader.GetString(3) : "",
 
-                    StartAt = DateTimeOffset.Parse(reader.GetString(4),
+                StartAt = DateTimeOffset.Parse(
+                    reader.GetString(4),
                     CultureInfo.InvariantCulture,
                     DateTimeStyles.RoundtripKind).ToLocalTime(),
 
-                    EndAt = DateTimeOffset.Parse(reader.GetString(5),
-                    CultureInfo.InvariantCulture,
-                    DateTimeStyles.RoundtripKind).ToLocalTime(),
+                EndAt = reader.IsDBNull(5)
+                    ? null
+                    : DateTimeOffset.Parse(
+                        reader.GetString(5),
+                        CultureInfo.InvariantCulture,
+                        DateTimeStyles.RoundtripKind).ToLocalTime(),
 
-                    ColorHex = reader.IsDBNull(6) == false ? reader.GetString(6) : "",
-
-                    CreatedAtUtc = DateTimeOffset.Parse(reader.GetString(7),
-                    CultureInfo.InvariantCulture,
-                    DateTimeStyles.RoundtripKind),
-
-                    UpdatedAtUtc = DateTimeOffset.Parse(reader.GetString(8),
+                CreatedAtUtc = DateTimeOffset.Parse(
+                    reader.GetString(6),
                     CultureInfo.InvariantCulture,
                     DateTimeStyles.RoundtripKind),
 
-                    ReminderMinute = reader.IsDBNull(9) == false ? reader.GetInt32(9) : null
-                });
-            }
-            return result;
+                UpdatedAtUtc = DateTimeOffset.Parse(
+                    reader.GetString(7),
+                    CultureInfo.InvariantCulture,
+                    DateTimeStyles.RoundtripKind),
+
+                ReminderMinute = !reader.IsDBNull(8) ? reader.GetInt32(8) : null
+            });
         }
-        else return null;
+
+        return result;
     }
     public List<CalendarEvent>? SearchEventsWithTags(string query, List<string>? TagNames)
     {
@@ -195,17 +200,15 @@ public class SqliteEventRepository: IEventRepository
                     CultureInfo.InvariantCulture,
                     DateTimeStyles.RoundtripKind).ToLocalTime(),
 
-                    ColorHex = reader.IsDBNull(6) == false ? reader.GetString(6) : "",
-
-                    CreatedAtUtc = DateTimeOffset.Parse(reader.GetString(7),
+                    CreatedAtUtc = DateTimeOffset.Parse(reader.GetString(6),
                     CultureInfo.InvariantCulture,
                     DateTimeStyles.RoundtripKind),
 
-                    UpdatedAtUtc = DateTimeOffset.Parse(reader.GetString(8),
+                    UpdatedAtUtc = DateTimeOffset.Parse(reader.GetString(7),
                     CultureInfo.InvariantCulture,
                     DateTimeStyles.RoundtripKind),
 
-                    ReminderMinute = reader.IsDBNull(9) == false ? reader.GetInt32(9) : null
+                    ReminderMinute = reader.IsDBNull(8) == false ? reader.GetInt32(8) : null
                 });
             }
             return result;
@@ -227,8 +230,6 @@ public class SqliteEventRepository: IEventRepository
                 location = $location, 
                 start_at_utc = $start_at_utc,
                 end_at_utc = $end_at_utc,
-                color_hex = $color_hex,
-                created_at_utc = $created_at_utc,
                 updated_at_utc = $updated_at_utc,
                 reminder_minute = $reminder_minute
             WHERE id = $id;";
@@ -237,9 +238,7 @@ public class SqliteEventRepository: IEventRepository
         command.Parameters.AddWithValue("$description", newCalendarEvent.Description ?? (object)DBNull.Value);
         command.Parameters.AddWithValue("$location", newCalendarEvent.Location ?? (object)DBNull.Value);
         command.Parameters.AddWithValue("$start_at_utc", newCalendarEvent.StartAt.UtcDateTime.ToString("O"));
-        command.Parameters.AddWithValue("$end_at_utc", newCalendarEvent.EndAt.UtcDateTime.ToString("O"));
-        command.Parameters.AddWithValue("$color_hex", newCalendarEvent.ColorHex ?? (object)DBNull.Value);
-        command.Parameters.AddWithValue("$created_at_utc", newCalendarEvent.CreatedAtUtc.ToString("O"));
+        command.Parameters.AddWithValue("$end_at_utc", (object?)newCalendarEvent.EndAt?.UtcDateTime.ToString("O") ?? DBNull.Value);
         command.Parameters.AddWithValue("$updated_at_utc", DateTimeOffset.Now.UtcDateTime.ToString("O"));
         command.Parameters.AddWithValue("$reminder_minute", newCalendarEvent.ReminderMinute ?? (object)DBNull.Value);
 

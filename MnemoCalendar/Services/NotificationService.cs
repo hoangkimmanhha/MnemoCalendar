@@ -1,4 +1,4 @@
-﻿using Microsoft.Toolkit.Uwp.Notifications;
+using Microsoft.Toolkit.Uwp.Notifications;
 using MnemoCalendar.Models;
 using MnemoCalendar.Helpers;
 using System.IO;
@@ -15,9 +15,14 @@ public class NotificationService
     {
         CancelScheduledEventNotification(calendarEvent); // Try to remove it from scheduled event list first.
         if (calendarEvent.ReminderMinute is int reminderMin){
+            if (calendarEvent.StartAt.AddMinutes(-reminderMin) <= DateTimeOffset.Now)
+            {
+                Console.WriteLine("Event is in the past, cannot notify");
+                return;
+            };
             new ToastContentBuilder()
                 .AddText(calendarEvent.Title)
-                .AddText($"*\tStart at: {calendarEvent.StartAt.LocalDateTime} \n*\tEnd at: {calendarEvent.EndAt.LocalDateTime} \n*\tLocation: {calendarEvent.Location ?? ""}")
+                .AddText($"*\tStart at: {calendarEvent.StartAt.LocalDateTime} \n*\tEnd at: {(object?)calendarEvent.EndAt?.LocalDateTime.ToString() ?? "<Reminder>"} \n*\tLocation: {calendarEvent.Location ?? ""}")
                 .AddAttributionText(calendarEvent.Description ?? "")
                 .AddAppLogoOverride(new Uri($"file:///{PathHelper.BaseDirectory("Assets", "Media", "icon.png")}"))
                 .SetToastScenario(ToastScenario.Alarm)

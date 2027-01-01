@@ -1,26 +1,25 @@
-﻿namespace MnemoCalendar.Models;
+namespace MnemoCalendar.Models;
 
 public class CalendarEvent
 {
     /// <summary>
-    /// Leave blank if create new Tag (autoincrement).
+    /// Leave blank if create new Event (autoincrement).
     /// </summary>
     public long Id { get; set; }
     public string Title { get; set; } = string.Empty;
     public DateTimeOffset StartAt { get; set; }
-    public DateTimeOffset EndAt { get; set; }
+    public DateTimeOffset? EndAt { get; set; }
     public string? Location { get; set; }
     public string? Description { get; set; }
     public List<Tag> Tags { get; set; } = new();
-    public string? ColorHex { get; set; }
     /// <summary>
     /// Leave blank
     /// </summary>
-    public DateTimeOffset CreatedAtUtc { get; set; }
+    public DateTimeOffset? CreatedAtUtc { get; set; }
     /// <summary>
     /// Leave blank
     /// </summary>
-    public DateTimeOffset UpdatedAtUtc { get; set; }
+    public DateTimeOffset? UpdatedAtUtc { get; set; }
     /// <summary>
     /// Reminder before this time for each event. Null means don't notify.
     /// </summary>
@@ -42,9 +41,8 @@ Start At: {StartAt}
 End At: {EndAt:yyyy-MM-dd HH:mm zzz}
 Location: {Location ?? "None"}
 Description: {Description ?? "None"}
-Color: {ColorHex ?? "None"}
 Tags: {tagsText}
-Created At: {CreatedAtUtc.LocalDateTime}
-Updated At: { UpdatedAtUtc.LocalDateTime}";
+Created At: {CreatedAtUtc}
+Updated At: { UpdatedAtUtc}";
     }
 }
