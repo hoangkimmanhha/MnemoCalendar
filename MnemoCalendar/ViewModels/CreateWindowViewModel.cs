@@ -13,6 +13,8 @@ public partial class CreateWindowViewModel : ObservableObject
     private readonly CreateTagViewModel _createTagVM;
     [ObservableProperty]
     private ObservableObject _currentSectionViewModel;
+    [ObservableProperty]
+    private string _title = string.Empty;
 
     public CreateWindowViewModel()
     {
@@ -38,13 +40,17 @@ public partial class CreateWindowViewModel : ObservableObject
     [RelayCommand]
     public void SaveButton()
     {
-        //switch (CurrentSectionViewModel)
-        //{
-        //    case CreateEventViewModel eventVM when eventVM.IsReminder == true:
+        if (CurrentSectionViewModel is CreateEventViewModel eventVm)
+        {
+            CalendarEvent calendarEvent = eventVm.BuildEvent();
+            calendarEvent.Title = Title;
 
-        //        break;
-        //    default:
-        //        break;
-        //}
+            var service = new CalendarService();
+            service.CreateEventTag(calendarEvent);
+        }
+        else if (CurrentSectionViewModel is CreateTagViewModel tagVm)
+        {
+            ///
+        }
     }
 }

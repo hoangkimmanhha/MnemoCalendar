@@ -86,6 +86,29 @@
                             SelectAllContent="Select all"
                             SelectedItemsOverride="{Binding SelectedTags}"/>
                     </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10" Height="50">
+                        <iconPacks:PackIconMaterial Kind="BellRingOutline"
+                            Foreground="{DynamicResource PrimaryColor}"
+                            Width="25" Height="25"
+                            VerticalAlignment="Center" Margin="0,0,20,0"/>
+                        <TextBlock Style="{StaticResource NormalTextStyle}"
+                            Foreground="Gray" Text="Remind"
+                            Width="80" Margin="0,0,5,0"/>
+                        <xctk:SingleUpDown FormatString="N0" Increment="1" Minimum="1"
+                                           Value="{Binding ReminderMinute, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                           Width="70" Height="30"
+                                           Margin="0,0,10,0"
+                                           FontFamily="{StaticResource SystemFont}" FontSize="{DynamicResource FontSizeSmall}"/>
+                        <ComboBox ItemsSource="{Binding ReminderTimeTypesSamples}"
+                                  Text="{Binding ReminderTimeType, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                  IsEditable="False"
+                                  Width="80" Height="30"
+                                  Margin="0,0,10,0"
+                                  FontFamily="{StaticResource SystemFont}" FontSize="{DynamicResource FontSizeSmall}"
+                                  VerticalContentAlignment="Center"/>
+                        <TextBlock Style="{StaticResource NormalTextStyle}"
+                                   Foreground="Gray" Text="before"/>
+                    </StackPanel>
                 </StackPanel>
                 <iconPacks:PackIconMaterial Grid.Column="1" Kind="{Binding ModeIcon}" Foreground="{DynamicResource SecondaryColor}"
                                             Width="120" Height="120"
