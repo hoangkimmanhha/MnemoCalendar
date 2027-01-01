@@ -12,7 +12,6 @@ public class CalendarEvent
     public string? Location { get; set; }
     public string? Description { get; set; }
     public List<Tag> Tags { get; set; } = new();
-    public string? ColorHex { get; set; }
     /// <summary>
     /// Leave blank
     /// </summary>
@@ -42,7 +41,6 @@ Start At: {StartAt}
 End At: {EndAt:yyyy-MM-dd HH:mm zzz}
 Location: {Location ?? "None"}
 Description: {Description ?? "None"}
-Color: {ColorHex ?? "None"}
 Tags: {tagsText}
 Created At: {CreatedAtUtc}
 Updated At: { UpdatedAtUtc}";
