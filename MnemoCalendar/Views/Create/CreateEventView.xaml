@@ -8,7 +8,7 @@
              xmlns:usercontrols="clr-namespace:MnemoCalendar.Views.UserControls"
              xmlns:local="clr-namespace:MnemoCalendar.Views.Create"
              mc:Ignorable="d" 
-             d:DesignHeight="290" d:DesignWidth="760" >
+             d:DesignHeight="360" d:DesignWidth="760" >
     <Grid>
         <StackPanel>
             <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
@@ -28,12 +28,12 @@
                                             Width="25" Height="25"
                                             VerticalAlignment="Center" Margin="0,0,10,0"/>
                 <usercontrols:TextBoxPlaceholder x:Name="Location"
-                                                 Text="{Binding Description, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                 Text="{Binding Location, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                                  VerticalAlignment="Center" Width="725" Height="50"
                                                  Placeholder="Location"
                                                  FontSize="{DynamicResource FontSizeRegular}"/>
             </StackPanel>
-            <Grid Height="180">
+            <Grid Height="240">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="*"/>
@@ -48,7 +48,7 @@
                             Foreground="Gray" Text="Start at"
                             Width="80" Margin="0,0,5,0"/>
                         <xctk:DateTimePicker x:Name="StartAt"
-                            Format="RFC1123"
+                            Format="RFC1123" Value="{Binding StartAt, Mode=TwoWay}"
                             FontFamily="{StaticResource SystemFont}" FontSize="{DynamicResource FontSizeRegular}"
                             Width="300" Height="30"
                             Margin="0,0,30,0"/>
@@ -62,7 +62,7 @@
                             Foreground="Gray" Text="End at"
                             Width="80" Margin="0,0,5,0"/>
                         <xctk:DateTimePicker x:Name="EndAt"
-                            Format="RFC1123"
+                            Format="RFC1123" Value="{Binding EndAt, Mode=TwoWay}"
                             FontFamily="{StaticResource SystemFont}" FontSize="{DynamicResource FontSizeRegular}"
                             Width="300" Height="30"
                             Margin="0,0,30,0"

@@ -10,8 +10,9 @@
         xmlns:local="clr-namespace:MnemoCalendar.Views"
         mc:Ignorable="d"
         WindowStartupLocation="CenterOwner"
-        Height="550" Width="820">
-    
+        Height="610" Width="820"
+        ResizeMode="NoResize">
+
     <Window.Resources>
         <DataTemplate DataType="{x:Type vm:CreateEventViewModel}">
             <views:CreateEventView/>
@@ -20,9 +21,12 @@
             <views:CreateTagView/>
         </DataTemplate>
     </Window.Resources>
-    
-    <Grid Background="{DynamicResource BackgroundColor}">
-        <userControls:TextBoxPlaceholder Placeholder="Add title"
+
+    <Grid Background="{DynamicResource LeftMenuGradientBackground}">
+        <TextBlock Style="{StaticResource NormalTextStyle}" Text="*"
+                   Foreground="Red" FontSize="{StaticResource FontSizeTitle}"
+                   VerticalAlignment="Top" HorizontalAlignment="Left" Margin="85,48,0,0"/>
+        <userControls:TextBoxPlaceholder Placeholder="Add title" Text="{Binding Title, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                          FontSize="{DynamicResource FontSizeTitle}"
                                          Height="70"
                                          VerticalAlignment="Top"
@@ -85,7 +89,7 @@
                     Background="{DynamicResource ButtonBackgroundColor}"
                     Style="{StaticResource RoundedButtonStyle}"
                     Click="CancelButton_Click"/>
-            
+
             <Button x:Name="SaveButton"
                     Content="Save"
                     VerticalAlignment="Bottom" HorizontalAlignment="Right"
@@ -95,6 +99,6 @@
                     Command="{Binding SaveButtonCommand}"
                     CommandParameter="{Binding CurrentSectionViewModel}"/>
         </StackPanel>
-        
+
     </Grid>
 </Window>

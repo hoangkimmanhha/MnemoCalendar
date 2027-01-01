@@ -49,7 +49,7 @@
     </UserControl.Resources>
     <Grid>
         <TextBox x:Name="InnerTextBox"
-                 Text="{Binding Text, RelativeSource={RelativeSource AncestorType=UserControl}, UpdateSourceTrigger=PropertyChanged}"
+                 Text="{Binding Text, RelativeSource={RelativeSource AncestorType=UserControl}, Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"
                  FontSize="{Binding FontSize, RelativeSource={RelativeSource AncestorType=UserControl}}"
                  FontFamily="{StaticResource SystemFont}"
                  Foreground="{DynamicResource ForegroundColor}"
