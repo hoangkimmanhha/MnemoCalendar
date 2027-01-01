@@ -16,7 +16,7 @@ public interface IEventRepository
     public CalendarEvent? GetEventById(long id); 
 
     /// <summary>
-    /// Get all events in a given period of time.
+    /// Get all events that overlap a given period of time, ordered by start time.
     /// </summary>
     public List<CalendarEvent>? GetEventsInRange(DateTimeOffset fromUtc, DateTimeOffset toExclusiveUtc);
 

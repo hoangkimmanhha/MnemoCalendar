@@ -67,7 +67,7 @@ public class NotificationService
         new ToastContentBuilder()
             .AddText(title)
             .AddText(message)
-            .AddAppLogoOverride(new Uri($"file:///{PathHelper.BaseDirectory("Assests", "Media", "icon.png")}"))
+            .AddAppLogoOverride(new Uri($"file:///{PathHelper.BaseDirectory("Assets", "Media", "icon.png")}"))
             .Show();
     }
     public static void PlayRingtone(string ringtone)
@@ -85,7 +85,7 @@ public class NotificationService
             .AddAudio(new Uri(GetRingtoneString(ringtone)))
             .SetToastScenario(ToastScenario.Alarm)
             .AddButton(new ToastButtonDismiss())
-            .AddAppLogoOverride(new Uri($"file:///{PathHelper.BaseDirectory("Assests", "Media", "icon.png")}"))
+            .AddAppLogoOverride(new Uri($"file:///{PathHelper.BaseDirectory("Assets", "Media", "icon.png")}"))
             .Show();
     }
     private static string GetRingtoneString(string ringtone) {

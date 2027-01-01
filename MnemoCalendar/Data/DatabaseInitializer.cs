@@ -21,6 +21,8 @@ public class DatabaseInitializer
         command.CommandText = File.ReadAllText(GetSchemaPath());
         command.ExecuteNonQuery();
 
+        EnsureColumnExists(connection, "events", "reminder_minute", "TEXT NULL");
+
         // Add default tags.
         var sqliteTagRepository = new SqliteTagRepository(db);
         foreach (var (name, color) in ConfigReader.ParseDictionary("default.tag.items"))
@@ -30,6 +32,32 @@ public class DatabaseInitializer
                 Name = name,
                 ColorHex = color
             });
+        }
+    }
+
+    private static void EnsureColumnExists(SqliteConnection connection, string tableName, string columnName, string columnDefinition)
+    {
+        using var checkCmd = connection.CreateCommand();
+        checkCmd.CommandText = $"PRAGMA table_info({tableName});";
+
+        bool exists = false;
+        using (var reader = checkCmd.ExecuteReader())
+        {
+            while (reader.Read())
+            {
+                if (string.Equals(reader.GetString(1), columnName, StringComparison.OrdinalIgnoreCase))
+                {
+                    exists = true;
+                    break;
+                }
+            }
+        }
+
+        if (!exists)
+        {
+            using var alterCmd = connection.CreateCommand();
+            alterCmd.CommandText = $"ALTER TABLE {tableName} ADD COLUMN {columnName} {columnDefinition};";
+            alterCmd.ExecuteNonQuery();
         }
     }
 

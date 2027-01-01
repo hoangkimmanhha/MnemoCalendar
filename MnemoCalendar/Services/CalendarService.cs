@@ -192,6 +192,11 @@ public class CalendarService
         var eventRepository = new SqliteEventRepository(_db);
         return eventRepository.SearchEventsWithTags(query, TagNames);
     }
+    public List<CalendarEvent>? GetEventsInRange(DateTimeOffset fromUtc, DateTimeOffset toExclusiveUtc)
+    {
+        var eventRepository = new SqliteEventRepository(_db);
+        return eventRepository.GetEventsInRange(fromUtc, toExclusiveUtc);
+    }
     public List<Tag>? GetAllTags()
     {
         var tagRepository = new SqliteTagRepository(_db);

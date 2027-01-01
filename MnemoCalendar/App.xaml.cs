@@ -25,6 +25,7 @@ public partial class App : Application
         var settingsService = new SettingsService();
         var savedSettings = settingsService.Load();
         ThemeService.ApplySettings(savedSettings);
+        LanguageService.ApplyLanguage(savedSettings.LanguageCode);
     }
 
     protected override void OnStartup(StartupEventArgs e)
