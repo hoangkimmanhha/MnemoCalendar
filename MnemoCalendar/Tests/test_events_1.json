@@ -5,7 +5,6 @@
         "endAt": "2026-11-14T10:00:00+07:00",
         "location": "Phòng B1.04 - Cơ sở 1",
         "description": "Chốt kiến trúc MVVM, database schema và chia task trên GitHub.",
-        "colorHex": "#3B82F6",
         "reminderMinute": 30,
         "tags": [
             {
@@ -24,7 +23,6 @@
         "endAt": "2026-11-14T18:45:00+07:00",
         "location": "Co.opmart",
         "description": null,
-        "colorHex": "#F59E0B",
         "reminderMinute": 15,
         "tags": [
             {
@@ -43,7 +41,6 @@
         "endAt": "2026-11-15T11:30:00+07:00",
         "location": null,
         "description": "Hoàn thiện CRUD và viết unit test seed dữ liệu.",
-        "colorHex": null,
         "reminderMinute": null,
         "tags": [
             {
@@ -62,7 +59,6 @@
         "endAt": "2026-11-15T17:30:00+07:00",
         "location": "Công viên Gia Định",
         "description": null,
-        "colorHex": "#10B981",
         "reminderMinute": 15,
         "tags": [
             {
@@ -78,10 +74,9 @@
     {
         "title": "Nộp báo cáo tiến độ tuần 1",
         "startAt": "2026-11-16T20:00:00+07:00",
-        "endAt": "2026-11-16T21:00:00+07:00",
+        "endAt": null,
         "location": "Online - MS Teams",
-        "description": "Gửi link PR và file schema.sql cho giảng viên.",
-        "colorHex": "#EF4444",
+        "description": "Reminder test: gửi link PR và file schema.sql cho giảng viên.",
         "reminderMinute": 60,
         "tags": [
             {
@@ -100,7 +95,6 @@
         "endAt": "2026-11-17T11:00:00+07:00",
         "location": null,
         "description": null,
-        "colorHex": null,
         "reminderMinute": null,
         "tags": []
     },
@@ -110,7 +104,6 @@
         "endAt": "2026-11-18T16:00:00+07:00",
         "location": "Highlands Coffee",
         "description": "Thống nhất màu sắc và template cho Month View.",
-        "colorHex": "#8B5CF6",
         "reminderMinute": 30,
         "tags": [
             {
@@ -129,7 +122,6 @@
         "endAt": "2026-11-19T21:30:00+07:00",
         "location": null,
         "description": "Đọc lại tài liệu về composite index start_at_utc, end_at_utc.",
-        "colorHex": null,
         "reminderMinute": 0,
         "tags": [
             {
@@ -145,10 +137,9 @@
     {
         "title": "Khám răng định kỳ",
         "startAt": "2026-11-20T09:00:00+07:00",
-        "endAt": "2026-11-20T10:30:00+07:00",
+        "endAt": null,
         "location": "Nha khoa Quận 1",
-        "description": null,
-        "colorHex": "#14B8A6",
+        "description": "Reminder test: có location, endAt null.",
         "reminderMinute": 120,
         "tags": [
             {
@@ -167,7 +158,6 @@
         "endAt": "2026-11-22T17:00:00+07:00",
         "location": "Hội trường A",
         "description": "Sự kiện kéo dài qua 2 ngày để test điều kiện overlap.",
-        "colorHex": "#EC4899",
         "reminderMinute": 1440,
         "tags": [
             {
@@ -186,7 +176,6 @@
         "endAt": "2026-11-21T15:30:00+07:00",
         "location": "Discord",
         "description": "Kiểm tra khả năng hiển thị nhiều sự kiện chồng chéo thời gian.",
-        "colorHex": "#FF7F50",
         "reminderMinute": 10,
         "tags": [
             {
@@ -202,10 +191,9 @@
     {
         "title": "Thanh toán tiền điện nước & Internet tháng 11",
         "startAt": "2026-11-23T19:00:00+07:00",
-        "endAt": "2026-11-23T19:30:00+07:00",
+        "endAt": null,
         "location": null,
-        "description": "Chuyển khoản qua app ngân hàng trước hạn chót.",
-        "colorHex": null,
+        "description": "Reminder test: chuyển khoản qua app ngân hàng trước hạn chót.",
         "reminderMinute": 60,
         "tags": [
             {
@@ -224,7 +212,6 @@
         "endAt": "2026-11-24T20:30:00+07:00",
         "location": "Google Meet",
         "description": "Hướng dẫn về OOP và xử lý ngoại lệ.",
-        "colorHex": "#6495ED",
         "reminderMinute": 15,
         "tags": [
             {
@@ -238,12 +225,11 @@
         ]
     },
     {
-        "title": "Sự kiện tối giản không location, description, color, tag",
+        "title": "Nhắc nhở tối giản (Test Reminder không endAt, location, description, tag)",
         "startAt": "2026-11-25T12:00:00+07:00",
-        "endAt": "2026-11-25T13:00:00+07:00",
+        "endAt": null,
         "location": null,
         "description": null,
-        "colorHex": null,
         "reminderMinute": null,
         "tags": []
     },
@@ -253,7 +239,6 @@
         "endAt": "2026-11-26T21:30:00+07:00",
         "location": "Nhà hàng Quận 3",
         "description": "Mua quà trước 17h.",
-        "colorHex": "#FF69B4",
         "reminderMinute": 120,
         "tags": [
             {
@@ -272,7 +257,6 @@
         "endAt": "2026-11-27T22:00:00+07:00",
         "location": "Tại nhà",
         "description": "Đọc hết chương về Dependency Inversion.",
-        "colorHex": null,
         "reminderMinute": 0,
         "tags": [
             {
@@ -291,7 +275,6 @@
         "endAt": "2026-11-28T07:45:00+07:00",
         "location": "Hồ bơi Kỳ Đồng",
         "description": null,
-        "colorHex": "#008080",
         "reminderMinute": 30,
         "tags": [
             {
@@ -310,7 +293,6 @@
         "endAt": "2026-11-29T17:00:00+07:00",
         "location": "Thư viện Trung tâm",
         "description": "Merge toàn bộ nhánh feature vào main sau khi test xong.",
-        "colorHex": "#DC143C",
         "reminderMinute": 60,
         "tags": [
             {
@@ -333,7 +315,6 @@
         "endAt": "2026-12-02T20:00:00+07:00",
         "location": "Thành phố Đà Lạt, Lâm Đồng",
         "description": "Test hiển thị sự kiện giao giữa tháng 11 và tháng 12 trên Month Grid.",
-        "colorHex": "#0EA5E9",
         "reminderMinute": 1440,
         "tags": [
             {
@@ -347,21 +328,20 @@
         ]
     },
     {
-        "title": "Ăn phở bò Đống Đa & uống cà phê sữa đá",
+        "title": "Uống thuốc buổi sáng (Test Reminder tìm kiếm tiếng Việt Đ/đ)",
         "startAt": "2026-12-03T07:30:00+07:00",
-        "endAt": "2026-12-03T08:30:00+07:00",
-        "location": "Đường Nguyễn Đình Chiểu, Quận 1",
-        "description": "Test tìm kiếm tiếng Việt đầy đủ thanh điệu và chữ Đ/đ.",
-        "colorHex": null,
+        "endAt": null,
+        "location": null,
+        "description": "Reminder test: tìm kiếm tiếng Việt đầy đủ thanh điệu và chữ Đ/đ.",
         "reminderMinute": 15,
         "tags": [
             {
-                "name": "Gia đình & Bạn bè",
-                "colorHex": "#F43F5E"
+                "name": "Health",
+                "colorHex": null
             },
             {
-                "name": "Du lịch",
-                "colorHex": "#06B6D4"
+                "name": "Gia đình & Bạn bè",
+                "colorHex": "#F43F5E"
             }
         ]
     }
