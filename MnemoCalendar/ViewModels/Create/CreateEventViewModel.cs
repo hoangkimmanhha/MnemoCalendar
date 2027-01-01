@@ -45,6 +45,8 @@ public partial class CreateEventViewModel : ObservableObject
 
         AvailableTags = service.GetAllTags()!;
         ReminderTimeTypesSamples = [ "Minutes", "Hours", "Days", "Weeks", "Months"];
+        ReminderTimeType = ReminderTimeTypesSamples[0];
+        ReminderMinute = 10;
     }
     /// <summary>
     /// Return a CalendarEvent object without Title
