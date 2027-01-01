@@ -31,7 +31,7 @@ public partial class CreateEventViewModel : ObservableObject
     public List<Tag> AvailableTags { get; }
     public List<string> ReminderTimeTypesSamples { get; }
 
-    public CreateEventViewModel(bool isReminder = false)
+    public CreateEventViewModel(bool isReminder = false, DateTime? initialStartAt = null)
     {
         IsReminder = isReminder;
         CanEditEndTime = !isReminder;
@@ -40,6 +40,9 @@ public partial class CreateEventViewModel : ObservableObject
             false => "CalendarPlusOutline",
             _ => "BellPlusOutline"
         };
+
+        StartAt = initialStartAt ?? DateTime.Now;
+        EndAt = isReminder ? null : StartAt.AddHours(1);
 
         var service = new Services.CalendarService();
 

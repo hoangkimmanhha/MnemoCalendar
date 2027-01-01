@@ -35,7 +35,7 @@
                     VerticalAlignment="Top" HorizontalAlignment="Left">
             <RadioButton Style="{StaticResource SidebarRadioButtonStyle}"
                          GroupName="CreateType"
-                         IsChecked="True"
+                         IsChecked="{Binding IsEventSelected, Mode=OneWay}"
                          Command="{Binding NavigateCommand}"
                          CommandParameter="Event"
                          Width="100">
@@ -48,7 +48,7 @@
             </RadioButton>
             <RadioButton Style="{StaticResource SidebarRadioButtonStyle}"
                          GroupName="CreateType"
-                         IsChecked="False"
+                         IsChecked="{Binding IsReminderSelected, Mode=OneWay}"
                          Command="{Binding NavigateCommand}"
                          CommandParameter="Reminder"
                          Width="120">
@@ -61,7 +61,7 @@
             </RadioButton>
             <RadioButton Style="{StaticResource SidebarRadioButtonStyle}"
                          GroupName="CreateType"
-                         IsChecked="False"
+                         IsChecked="{Binding IsTagSelected, Mode=OneWay}"
                          Command="{Binding NavigateCommand}"
                          CommandParameter="Tag"
                          Width="100">

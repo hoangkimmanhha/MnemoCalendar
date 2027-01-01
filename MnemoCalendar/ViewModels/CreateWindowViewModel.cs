@@ -11,22 +11,33 @@ namespace MnemoCalendar.ViewModels;
 
 public partial class CreateWindowViewModel : ObservableObject
 {
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsEventSelected))]
+    [NotifyPropertyChangedFor(nameof(IsReminderSelected))]
+    [NotifyPropertyChangedFor(nameof(IsTagSelected))]
+    private ObservableObject _currentSectionViewModel = null!;
+    public bool IsEventSelected => CurrentSectionViewModel == _createEventVM;
+    public bool IsReminderSelected => CurrentSectionViewModel == _createReminderVM;
+    public bool IsTagSelected => CurrentSectionViewModel == _createTagVM;
     private readonly CreateEventViewModel _createEventVM;
     private readonly CreateEventViewModel _createReminderVM;
     private readonly CreateTagViewModel _createTagVM;
-    [ObservableProperty]
-    private ObservableObject _currentSectionViewModel;
+    
     [ObservableProperty]
     private string _title = string.Empty;
     private Action RequestClose { get; set; }
 
-    public CreateWindowViewModel(Action closeAction)
+    public CreateWindowViewModel(Action closeAction, DateOnly? initialDate = null, string initialSection = "Event")
     {
-        _createEventVM = new CreateEventViewModel();
-        _createReminderVM = new CreateEventViewModel(isReminder: true);
+        DateTime? startAt = initialDate.HasValue
+        ? initialDate.Value.ToDateTime(new TimeOnly(9, 0))
+        : null;
+
+        _createEventVM = new CreateEventViewModel(isReminder: false, initialStartAt: startAt);
+        _createReminderVM = new CreateEventViewModel(isReminder: true, initialStartAt: startAt);
         _createTagVM = new CreateTagViewModel();
 
-        CurrentSectionViewModel = _createEventVM;
+        Navigate(initialSection);
         RequestClose = closeAction;
     }
 
