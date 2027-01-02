@@ -1,6 +1,5 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using MnemoCalendar.Helpers;
 using MnemoCalendar.Models;
 using MnemoCalendar.Services;
 using MnemoCalendar.ViewModels.UserControls;
@@ -8,7 +7,6 @@ using MnemoCalendar.Views;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Windows;
-using Windows.Media.Core;
 
 namespace MnemoCalendar.ViewModels;
 
