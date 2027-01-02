@@ -50,5 +50,6 @@
             "Call8",
             "Call9"
         ]
-    }
+    },
+    "mascots": ["Rocket", "Yawning Cat", "Racing Chipmunk"]
 }

@@ -1,6 +1,5 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using MnemoCalendar.Helpers;
 using MnemoCalendar.Models;
 using MnemoCalendar.Services;
 using MnemoCalendar.ViewModels.UserControls;
@@ -51,8 +50,11 @@ public partial class MainViewModel : ObservableObject
     {
         SearchBarVM.PropertyChanged += OnSearchBarPropertyChanged;
         LoadTags();
-        MascotPath = $"/Assets/Media/{ConfigReader.Parse("mascot")!}.gif";
         LoadMonth(DateOnly.FromDateTime(DateTime.Today));
+
+        var service = new SettingsService();
+        var appSettings = service.Load();
+        MascotPath = $"/Assets/Media/{appSettings.Mascot}.gif";
     }
 
     private void LoadTags()

@@ -26,6 +26,8 @@
     <sys:String x:Key="Str_Theme_TextSize">Text Size</sys:String>
     <sys:String x:Key="Str_Theme_TextSizeHint">Adjust regular text size used across labels and calendar controls.</sys:String>
     <sys:String x:Key="Str_Theme_Preview">Preview: Team meeting at 14:30 — Mnemo Calendar</sys:String>
+    <sys:String x:Key="Str_Theme_Mascot">Mascot</sys:String>
+    <sys:String x:Key="Str_Theme_MascotHint">Adjust mascot when collapse the left panel (restart to apply)</sys:String>
     <sys:String x:Key="Str_Theme_Reset">Reset Theme</sys:String>
 
     <!-- Language View -->
@@ -80,6 +82,7 @@
     <sys:String x:Key="Str_Status_FontSizeUpdated">Font size updated to {0} pt.</sys:String>
     <sys:String x:Key="Str_Status_ThemeSwitched">Switched to {0} theme.</sys:String>
     <sys:String x:Key="Str_Status_AccentChanged">Accent color changed to {0}.</sys:String>
+    <sys:String x:Key="Str_Status_MascotChanged">Mascot changed to {0}.</sys:String>
     <sys:String x:Key="Str_Status_ThemeReset">Theme settings restored to defaults.</sys:String>
 
     <sys:String x:Key="Str_Status_Clock24">Switched to 24-hour clock format.</sys:String>
