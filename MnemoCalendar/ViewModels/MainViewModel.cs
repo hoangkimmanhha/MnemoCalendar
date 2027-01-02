@@ -18,7 +18,8 @@ public partial class MainViewModel : ObservableObject
 
     private readonly CalendarService _calendarService = new();
     public SearchBarViewModel SearchBarVM { get; } = new();
-    public ObservableCollection<string> SearchResults { get; } = new();
+    public ObservableCollection<CalendarEvent> SearchResults { get; } = new();
+    public Action<DateOnly>? NavigateToDayRequested { get; set; }
 
     public ObservableCollection<TagFilterItem> AvailableTags { get; } = new();
 
@@ -106,8 +107,32 @@ public partial class MainViewModel : ObservableObject
 
         foreach (var ev in events)
         {
-            SearchResults.Add($"[{ev.Id}] {ev.Title}");
+            ev.StartAt = ev.StartAt.ToLocalTime();
+            SearchResults.Add(ev);
         }
+    }
+    public void OpenSearchResult(CalendarEvent selectedEvent)
+    {
+        var fullEvent = _calendarService.GetEventWithTagsById(selectedEvent.Id) ?? selectedEvent;
+        var targetDate = DateOnly.FromDateTime(fullEvent.StartAt.ToLocalTime().DateTime);
+
+        NavigateToDayRequested?.Invoke(targetDate);
+
+        var editWindow = new CreateWindow(existingEvent: fullEvent)
+        {
+            Owner = Application.Current.MainWindow,
+            WindowStartupLocation = WindowStartupLocation.CenterOwner,
+            WindowStyle = WindowStyle.None,
+        };
+        editWindow.ShowDialog();
+
+        var latestEvent = _calendarService.GetEventWithTagsById(fullEvent.Id);
+        var refreshDate = latestEvent is not null
+            ? DateOnly.FromDateTime(latestEvent.StartAt.ToLocalTime().DateTime)
+            : targetDate;
+
+        NavigateToDayRequested?.Invoke(refreshDate);
+        ExecuteSearch();
     }
 
     private void LoadMonth(DateOnly anyDayInMonth)
