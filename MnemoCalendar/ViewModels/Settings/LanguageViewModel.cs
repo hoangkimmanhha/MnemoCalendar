@@ -2,7 +2,6 @@ using System.Collections.ObjectModel;
 using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using MnemoCalendar.Helpers;
 using MnemoCalendar.Models;
 using MnemoCalendar.Services;
 
@@ -127,7 +126,6 @@ public partial class LanguageViewModel : ObservableObject
         UpdateSelectionState(option.Code);
 
         LanguageService.ApplyLanguage(option.Code);
-        ConfigWriter.Update("settings.language", option.Code.ToLowerInvariant());
         _saveCallback();
         _languageChangedCallback();
         UpdatePreviews();
@@ -156,7 +154,6 @@ public partial class LanguageViewModel : ObservableObject
 
         UpdateSelectionState(defaults.LanguageCode);
         LanguageService.ApplyLanguage(defaults.LanguageCode);
-        ConfigWriter.Update("settings.language", defaults.LanguageCode.ToLowerInvariant());
         _saveCallback();
         _languageChangedCallback();
         UpdatePreviews();

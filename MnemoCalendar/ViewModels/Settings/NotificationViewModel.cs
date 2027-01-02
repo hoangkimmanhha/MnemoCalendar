@@ -146,7 +146,6 @@ public partial class NotificationViewModel : ObservableObject
             return;
 
         _settings.DefaultReminderMinutes = value.Minutes;
-        ConfigWriter.Update("settings.notification", (value.Minutes * 60).ToString());
         _saveCallback();
         SetStatus(string.Format(
             LanguageService.GetString("Str_Status_ReminderSet", "Default reminder set to {0}."),
@@ -171,7 +170,6 @@ public partial class NotificationViewModel : ObservableObject
             return;
 
         _settings.Ringtone = value;
-        ConfigWriter.Update("ringtone.current", value);
         _saveCallback();
         SetStatus(string.Format(
             LanguageService.GetString("Str_Status_RingtoneChanged", "Ringtone changed to {0}."),
@@ -245,8 +243,6 @@ public partial class NotificationViewModel : ObservableObject
         _settings.SnoozeMinutes = defaults.SnoozeMinutes;
         _settings.Ringtone = defaults.Ringtone;
 
-        ConfigWriter.Update("settings.notification", (defaults.DefaultReminderMinutes * 60).ToString());
-        ConfigWriter.Update("ringtone.current", defaults.Ringtone);
         _saveCallback();
 
         Reload(_settings);
