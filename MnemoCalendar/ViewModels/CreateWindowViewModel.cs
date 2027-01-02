@@ -26,19 +26,43 @@ public partial class CreateWindowViewModel : ObservableObject
     [ObservableProperty]
     private string _title = string.Empty;
     private Action RequestClose { get; set; }
-
-    public CreateWindowViewModel(Action closeAction, DateOnly? initialDate = null, string initialSection = "Event")
+    public bool IsEditMode { get; }
+    public bool CanSwitchSection => !IsEditMode;
+    public CreateWindowViewModel(Action closeAction,
+        DateOnly? initialDate = null,
+        string initialSection = "Event",
+        CalendarEvent? existingEvent = null)
     {
-        DateTime? startAt = initialDate.HasValue
-        ? initialDate.Value.ToDateTime(new TimeOnly(9, 0))
-        : null;
-
-        _createEventVM = new CreateEventViewModel(isReminder: false, initialStartAt: startAt);
-        _createReminderVM = new CreateEventViewModel(isReminder: true, initialStartAt: startAt);
-        _createTagVM = new CreateTagViewModel();
-
-        Navigate(initialSection);
         RequestClose = closeAction;
+        IsEditMode = existingEvent is not null;
+
+        if (existingEvent is not null)
+        {
+            bool isReminder = existingEvent.EndAt is null;
+            Title = existingEvent.Title;
+
+            _createEventVM = new CreateEventViewModel(
+                isReminder: false,
+                existingEvent: isReminder ? null : existingEvent);
+            _createReminderVM = new CreateEventViewModel(
+                isReminder: true,
+                existingEvent: isReminder ? existingEvent : null);
+            _createTagVM = new CreateTagViewModel();
+
+            Navigate(initialSection);
+        }
+        else
+        {
+            DateTime? startAt = initialDate.HasValue
+                ? initialDate.Value.ToDateTime(new TimeOnly(9, 0))
+                : null;
+
+            _createEventVM = new CreateEventViewModel(isReminder: false, initialStartAt: startAt);
+            _createReminderVM = new CreateEventViewModel(isReminder: true, initialStartAt: startAt);
+            _createTagVM = new CreateTagViewModel();
+
+            Navigate(initialSection);
+        }
     }
 
     [RelayCommand]
