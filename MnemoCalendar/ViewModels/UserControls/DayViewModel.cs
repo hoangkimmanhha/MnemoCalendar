@@ -65,16 +65,28 @@ public partial class DayViewModel : ObservableObject
         foreach (var calendarEvent in events)
         {
             double startMinute = Math.Clamp((calendarEvent.StartAt - dayStart).TotalMinutes, 0, 24 * 60);
-            double endMinute = Math.Clamp((calendarEvent.EndAt - dayStart).TotalMinutes, 0, 24 * 60);
+            double endMinute = calendarEvent.EndAt is DateTimeOffset endAt
+                ? Math.Clamp((endAt - dayStart).TotalMinutes, 0, 24 * 60)
+                : startMinute;
             double height = Math.Max((endMinute - startMinute) * HourHeight / 60, MinEventHeight);
+
+            string colorHex = calendarEvent.Tags
+                .Select(tag => ColorHelper.ColorHexCode(tag.ColorHex))
+                .FirstOrDefault(hex => !string.IsNullOrWhiteSpace(hex))
+                ?? defaultColor;
+
+            string startText = FormatTime(calendarEvent.StartAt, date);
+            string timeText = calendarEvent.EndAt is DateTimeOffset end
+                ? $"{startText} – {FormatTime(end, date)}"
+                : $"{startText} (Reminder)";
 
             items.Add(new DayEventItem
             {
                 Event = calendarEvent,
                 Top = Math.Min(startMinute * HourHeight / 60, DayHeight - height),
                 Height = height,
-                ColorHex = ColorHelper.ColorHexCode(calendarEvent.ColorHex) ?? defaultColor,
-                TimeText = $"{FormatTime(calendarEvent.StartAt, date)} – {FormatTime(calendarEvent.EndAt, date)}"
+                ColorHex = colorHex,
+                TimeText = timeText
             });
         }
 
