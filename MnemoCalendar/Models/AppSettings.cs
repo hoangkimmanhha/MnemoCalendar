@@ -6,6 +6,7 @@ public class AppSettings
     public string ThemeMode { get; set; } = "Dark";
     public string AccentColorHex { get; set; } = "#6495ED";
     public double FontSizeRegular { get; set; } = 16;
+    public string Mascot { get; set; } = "Rocket";
 
     // Language & Regional settings
     public string LanguageCode { get; set; } = "en-US";
