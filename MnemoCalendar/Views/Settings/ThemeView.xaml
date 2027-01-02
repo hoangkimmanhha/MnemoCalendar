@@ -264,11 +264,6 @@
                 <StackPanel>
                     <DockPanel LastChildFill="False" Margin="0,0,0,6">
                         <TextBlock Style="{StaticResource SettingsGroupTitleStyle}" Text="{DynamicResource Str_Theme_Mascot}" DockPanel.Dock="Left" Margin="0"/>
-                        <TextBlock Style="{StaticResource SettingsLabelStyle}"
-                                   Text="{Binding FontSizeRegular, StringFormat={}{0:0} pt}"
-                                   FontWeight="SemiBold"
-                                   Foreground="{DynamicResource PrimaryColor}"
-                                   DockPanel.Dock="Right"/>
                     </DockPanel>
                     <TextBlock Style="{StaticResource SettingsHintStyle}"
                                Margin="0,0,0,10"
