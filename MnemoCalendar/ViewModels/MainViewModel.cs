@@ -8,7 +8,6 @@ using MnemoCalendar.Views;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Windows;
-using Windows.Media.Core;
 
 namespace MnemoCalendar.ViewModels;
 
@@ -18,8 +17,7 @@ public partial class MainViewModel : ObservableObject
 
     private readonly CalendarService _calendarService = new();
     public SearchBarViewModel SearchBarVM { get; } = new();
-    public ObservableCollection<string> SearchResults { get; } = new();
-
+    public ObservableCollection<CalendarEvent> SearchResults { get; } = new();
     public ObservableCollection<TagFilterItem> AvailableTags { get; } = new();
 
     [ObservableProperty]
@@ -106,8 +104,31 @@ public partial class MainViewModel : ObservableObject
 
         foreach (var ev in events)
         {
-            SearchResults.Add($"[{ev.Id}] {ev.Title}");
+            SearchResults.Add(ev);
         }
+    }
+    public void OpenSearchResult(CalendarEvent selectedEvent)
+    {
+        var fullEvent = _calendarService.GetEventWithTagsById(selectedEvent.Id) ?? selectedEvent;
+        var targetDate = DateOnly.FromDateTime(fullEvent.StartAt.DateTime);
+
+        ShowDay(targetDate);
+
+        var editWindow = new CreateWindow(existingEvent: fullEvent)
+        {
+            Owner = Application.Current.MainWindow,
+            WindowStartupLocation = WindowStartupLocation.CenterOwner,
+            WindowStyle = WindowStyle.None,
+        };
+        editWindow.ShowDialog();
+
+        var latestEvent = _calendarService.GetEventWithTagsById(fullEvent.Id); // In case user delete event
+        var refreshDate = latestEvent is not null
+            ? DateOnly.FromDateTime(latestEvent.StartAt.DateTime)
+            : targetDate;
+
+        ShowDay(refreshDate);
+        ExecuteSearch();
     }
 
     private void LoadMonth(DateOnly anyDayInMonth)
