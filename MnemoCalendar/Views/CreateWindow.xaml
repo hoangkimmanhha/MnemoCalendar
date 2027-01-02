@@ -32,7 +32,8 @@
                                          VerticalAlignment="Top"
                                          Margin="100,30,50,0"/>
         <StackPanel Orientation="Horizontal" Margin="100, 120"
-                    VerticalAlignment="Top" HorizontalAlignment="Left">
+                    VerticalAlignment="Top" HorizontalAlignment="Left"
+                    IsEnabled="{Binding CanSwitchSection}">
             <RadioButton Style="{StaticResource SidebarRadioButtonStyle}"
                          GroupName="CreateType"
                          IsChecked="{Binding IsEventSelected, Mode=OneWay}"

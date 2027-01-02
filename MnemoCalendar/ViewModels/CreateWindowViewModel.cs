@@ -26,19 +26,43 @@ public partial class CreateWindowViewModel : ObservableObject
     [ObservableProperty]
     private string _title = string.Empty;
     private Action RequestClose { get; set; }
-
-    public CreateWindowViewModel(Action closeAction, DateOnly? initialDate = null, string initialSection = "Event")
+    public bool IsEditMode { get; }
+    public bool CanSwitchSection => !IsEditMode;
+    public CreateWindowViewModel(Action closeAction,
+        DateOnly? initialDate = null,
+        string initialSection = "Event",
+        CalendarEvent? existingEvent = null)
     {
-        DateTime? startAt = initialDate.HasValue
-        ? initialDate.Value.ToDateTime(new TimeOnly(9, 0))
-        : null;
-
-        _createEventVM = new CreateEventViewModel(isReminder: false, initialStartAt: startAt);
-        _createReminderVM = new CreateEventViewModel(isReminder: true, initialStartAt: startAt);
-        _createTagVM = new CreateTagViewModel();
-
-        Navigate(initialSection);
         RequestClose = closeAction;
+        IsEditMode = existingEvent is not null;
+
+        if (existingEvent is not null)
+        {
+            bool isReminder = existingEvent.EndAt is null;
+            Title = existingEvent.Title;
+
+            _createEventVM = new CreateEventViewModel(
+                isReminder: false,
+                existingEvent: isReminder ? null : existingEvent);
+            _createReminderVM = new CreateEventViewModel(
+                isReminder: true,
+                existingEvent: isReminder ? existingEvent : null);
+            _createTagVM = new CreateTagViewModel();
+
+            Navigate(initialSection);
+        }
+        else
+        {
+            DateTime? startAt = initialDate.HasValue
+                ? initialDate.Value.ToDateTime(new TimeOnly(9, 0))
+                : null;
+
+            _createEventVM = new CreateEventViewModel(isReminder: false, initialStartAt: startAt);
+            _createReminderVM = new CreateEventViewModel(isReminder: true, initialStartAt: startAt);
+            _createTagVM = new CreateTagViewModel();
+
+            Navigate(initialSection);
+        }
     }
 
     [RelayCommand]
@@ -68,18 +92,19 @@ public partial class CreateWindowViewModel : ObservableObject
             calendarEvent.Title = Title;
 
             var service = new CalendarService();
-            service.CreateEventTag(calendarEvent);
-            NotificationService.ShowToast("Created sucessfuly!", $"Created {(eventVm.IsReminder?"reminder":"event")}: {Title}");
+            string typeName = eventVm.IsReminder ? "reminder" : "event";
+
+            if (IsEditMode)
+            {
+                service.UpdateEventTag(calendarEvent);
+                NotificationService.ShowToast("Updated successfully!", $"Updated {typeName}: {Title}");
+            }
+            else
+            {
+                service.CreateEventTag(calendarEvent);
+                NotificationService.ShowToast("Created successfully!", $"Created {typeName}: {Title}");
+            }
         }
-        else if (CurrentSectionViewModel is CreateTagViewModel tagVm)
-        {
-            Tag tag = tagVm.BuildTag();
-            tag.Name = Title;
-            var tagRepository = new SqliteTagRepository();
-            tagRepository.CreateTag(tag);
-            NotificationService.ShowToast("Created sucessfuly!", $"Created tag: {Title}");
-        }
-        RequestClose.Invoke();
     }
 
     private string CheckCondition()
