@@ -1,9 +1,4 @@
 {
-    "settings": {
-        "theme": "dark",
-        "language": "en-us",
-        "notification": 600
-    },
     "schema": "schema.sql",
     "database": {
         "main": "mnemoCalendar.db",
@@ -35,7 +30,6 @@
         }
     },
     "ringtone": {
-        "current": "Alarm",
         "list": [
             "Alarm",
             "Alarm2",
@@ -56,6 +50,5 @@
             "Call8",
             "Call9"
         ]
-    },
-    "mascot": "Rocket"
+    }
 }
