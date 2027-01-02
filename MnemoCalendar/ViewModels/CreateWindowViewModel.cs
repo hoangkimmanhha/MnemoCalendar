@@ -92,18 +92,19 @@ public partial class CreateWindowViewModel : ObservableObject
             calendarEvent.Title = Title;
 
             var service = new CalendarService();
-            service.CreateEventTag(calendarEvent);
-            NotificationService.ShowToast("Created sucessfuly!", $"Created {(eventVm.IsReminder?"reminder":"event")}: {Title}");
+            string typeName = eventVm.IsReminder ? "reminder" : "event";
+
+            if (IsEditMode)
+            {
+                service.UpdateEventTag(calendarEvent);
+                NotificationService.ShowToast("Updated successfully!", $"Updated {typeName}: {Title}");
+            }
+            else
+            {
+                service.CreateEventTag(calendarEvent);
+                NotificationService.ShowToast("Created successfully!", $"Created {typeName}: {Title}");
+            }
         }
-        else if (CurrentSectionViewModel is CreateTagViewModel tagVm)
-        {
-            Tag tag = tagVm.BuildTag();
-            tag.Name = Title;
-            var tagRepository = new SqliteTagRepository();
-            tagRepository.CreateTag(tag);
-            NotificationService.ShowToast("Created sucessfuly!", $"Created tag: {Title}");
-        }
-        RequestClose.Invoke();
     }
 
     private string CheckCondition()

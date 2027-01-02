@@ -88,7 +88,7 @@ public partial class CreateEventViewModel : ObservableObject
         return (minutes, "Minutes");
     }
     /// <summary>
-    /// Return a CalendarEvent object without Title
+    /// Return a CalendarEvent object (reminder/event) without Title
     /// </summary>
     public CalendarEvent BuildEvent()
     {
