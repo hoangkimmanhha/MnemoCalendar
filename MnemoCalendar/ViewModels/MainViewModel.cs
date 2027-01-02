@@ -107,14 +107,13 @@ public partial class MainViewModel : ObservableObject
 
         foreach (var ev in events)
         {
-            ev.StartAt = ev.StartAt.ToLocalTime();
             SearchResults.Add(ev);
         }
     }
     public void OpenSearchResult(CalendarEvent selectedEvent)
     {
         var fullEvent = _calendarService.GetEventWithTagsById(selectedEvent.Id) ?? selectedEvent;
-        var targetDate = DateOnly.FromDateTime(fullEvent.StartAt.ToLocalTime().DateTime);
+        var targetDate = DateOnly.FromDateTime(fullEvent.StartAt.DateTime);
 
         NavigateToDayRequested?.Invoke(targetDate);
 
@@ -128,7 +127,7 @@ public partial class MainViewModel : ObservableObject
 
         var latestEvent = _calendarService.GetEventWithTagsById(fullEvent.Id);
         var refreshDate = latestEvent is not null
-            ? DateOnly.FromDateTime(latestEvent.StartAt.ToLocalTime().DateTime)
+            ? DateOnly.FromDateTime(latestEvent.StartAt.DateTime)
             : targetDate;
 
         NavigateToDayRequested?.Invoke(refreshDate);
