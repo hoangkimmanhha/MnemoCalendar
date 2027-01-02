@@ -8,7 +8,6 @@ using MnemoCalendar.Views;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Windows;
-using Windows.Media.Core;
 
 namespace MnemoCalendar.ViewModels;
 
@@ -19,8 +18,6 @@ public partial class MainViewModel : ObservableObject
     private readonly CalendarService _calendarService = new();
     public SearchBarViewModel SearchBarVM { get; } = new();
     public ObservableCollection<CalendarEvent> SearchResults { get; } = new();
-    public Action<DateOnly>? NavigateToDayRequested { get; set; }
-
     public ObservableCollection<TagFilterItem> AvailableTags { get; } = new();
 
     [ObservableProperty]
@@ -115,7 +112,7 @@ public partial class MainViewModel : ObservableObject
         var fullEvent = _calendarService.GetEventWithTagsById(selectedEvent.Id) ?? selectedEvent;
         var targetDate = DateOnly.FromDateTime(fullEvent.StartAt.DateTime);
 
-        NavigateToDayRequested?.Invoke(targetDate);
+        ShowDay(targetDate);
 
         var editWindow = new CreateWindow(existingEvent: fullEvent)
         {
@@ -125,12 +122,12 @@ public partial class MainViewModel : ObservableObject
         };
         editWindow.ShowDialog();
 
-        var latestEvent = _calendarService.GetEventWithTagsById(fullEvent.Id);
+        var latestEvent = _calendarService.GetEventWithTagsById(fullEvent.Id); // In case user delete event
         var refreshDate = latestEvent is not null
             ? DateOnly.FromDateTime(latestEvent.StartAt.DateTime)
             : targetDate;
 
-        NavigateToDayRequested?.Invoke(refreshDate);
+        ShowDay(refreshDate);
         ExecuteSearch();
     }
 
