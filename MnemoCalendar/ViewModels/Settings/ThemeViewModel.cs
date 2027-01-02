@@ -1,9 +1,11 @@
-using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Microsoft.VisualBasic.FileIO;
 using MnemoCalendar.Helpers;
 using MnemoCalendar.Models;
 using MnemoCalendar.Services;
+using System.Collections.ObjectModel;
+using System.Threading.Channels;
 
 namespace MnemoCalendar.ViewModels.Settings;
 
@@ -26,7 +28,10 @@ public partial class ThemeViewModel : ObservableObject
 
     [ObservableProperty]
     private string _statusMessage = string.Empty;
+    [ObservableProperty]
+    private string _mascot = string.Empty;
 
+    public List<string> AvailableMascots { get; set; } = new();
     public ObservableCollection<AccentColorOption> AccentColors { get; } = new();
 
     public bool IsDarkMode => string.Equals(SelectedThemeMode, "Dark", StringComparison.OrdinalIgnoreCase);
@@ -36,6 +41,7 @@ public partial class ThemeViewModel : ObservableObject
     {
         _settings = settings;
         _saveCallback = saveCallback;
+        AvailableMascots = ConfigReader.ParseList("mascots");
 
         LoadAccentPalette();
         Reload(settings);
@@ -59,6 +65,7 @@ public partial class ThemeViewModel : ObservableObject
         SelectedThemeMode = settings.ThemeMode;
         SelectedAccentHex = settings.AccentColorHex;
         FontSizeRegular = settings.FontSizeRegular;
+        Mascot = settings.Mascot;
         UpdateAccentSelectionState(SelectedAccentHex);
         StatusMessage = string.Empty;
         _isLoading = false;
@@ -114,6 +121,19 @@ public partial class ThemeViewModel : ObservableObject
         StatusMessage = string.Format(
             LanguageService.GetString("Str_Status_AccentChanged", "Accent color changed to {0}."),
             option.Name);
+    }
+
+    partial void OnMascotChanged(string value)
+    {
+        if (_isLoading || string.IsNullOrWhiteSpace(value))
+            return;
+
+        _settings.Mascot = value;
+        _saveCallback();
+        StatusMessage = $"Mascot changed to {value}.";
+        StatusMessage = string.Format(
+            LanguageService.GetString("Str_Status_MascotChanged", "Mascot changed to { 0}."),
+            value);
     }
 
     [RelayCommand]

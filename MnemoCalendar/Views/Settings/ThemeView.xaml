@@ -6,7 +6,7 @@
              xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
              xmlns:local="clr-namespace:MnemoCalendar.Views.Settings"
              mc:Ignorable="d"
-             d:DesignHeight="500" d:DesignWidth="620">
+             d:DesignHeight="1000" d:DesignWidth="620">
     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
         <StackPanel Margin="24,20">
             <!-- Theme Mode Card (2D Graphics preview + RadioButton ControlTemplate) -->
@@ -259,6 +259,29 @@
                 </StackPanel>
             </Border>
 
+            <!-- Mascot Card -->
+            <Border Style="{StaticResource SettingsCardStyle}">
+                <StackPanel>
+                    <DockPanel LastChildFill="False" Margin="0,0,0,6">
+                        <TextBlock Style="{StaticResource SettingsGroupTitleStyle}" Text="{DynamicResource Str_Theme_Mascot}" DockPanel.Dock="Left" Margin="0"/>
+                        <TextBlock Style="{StaticResource SettingsLabelStyle}"
+                                   Text="{Binding FontSizeRegular, StringFormat={}{0:0} pt}"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource PrimaryColor}"
+                                   DockPanel.Dock="Right"/>
+                    </DockPanel>
+                    <TextBlock Style="{StaticResource SettingsHintStyle}"
+                               Margin="0,0,0,10"
+                               Text="{DynamicResource Str_Theme_MascotHint}"/>
+                    <ComboBox ItemsSource="{Binding AvailableMascots}"
+                              Text="{Binding Mascot, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                              IsEditable="False"
+                              Width="150" Height="30"
+                              FontFamily="{StaticResource DescriptionFont}" FontSize="{DynamicResource FontSizeSmall}"
+                              VerticalContentAlignment="Center" HorizontalAlignment="Left"/>
+                </StackPanel>
+            </Border>
+            
             <!-- Footer Row -->
             <DockPanel LastChildFill="False" Margin="0,4,0,0">
                 <TextBlock Style="{StaticResource SettingsHintStyle}"
