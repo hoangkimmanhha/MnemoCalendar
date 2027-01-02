@@ -222,8 +222,24 @@
             <ListBox x:Name="ResultListBox"
                      Grid.Row="1" Style="{DynamicResource ResultListBoxStyle}"
                      ItemsSource="{Binding SearchResults}"
+                     SelectionChanged="ResultListBox_SelectionChanged"
                      d:ItemsSource="{d:SampleData ItemCount=5}"
-                     Margin="8,60,8,10" Padding="12,8"/>
+                     Margin="8,60,8,10" Padding="12,8">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Margin="0,2">
+                            <TextBlock Style="{StaticResource NormalTextStyle}"
+                                       Text="{Binding Title}"
+                                       FontWeight="SemiBold"
+                                       HorizontalAlignment="Left"
+                                       TextTrimming="CharacterEllipsis"/>
+                            <TextBlock Style="{StaticResource DescriptionTextStyle}"
+                                       Text="{Binding StartAt, StringFormat='{}{0:dd/MM/yyyy HH:mm}'}"
+                                       HorizontalAlignment="Left"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
             <Border x:Name="MiddleLineBreak" Grid.Row="1" Height="1"
                     VerticalAlignment="Bottom"
                     Background="Gray" 

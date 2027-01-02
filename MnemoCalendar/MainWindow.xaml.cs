@@ -1,3 +1,4 @@
+using MnemoCalendar.Models;
 using MnemoCalendar.ViewModels;
 using System.Windows;
 using System.Windows.Controls;
@@ -30,6 +31,18 @@ namespace MnemoCalendar
             menu.PlacementTarget = createBtn;
             menu.Placement = createBtn.IsMouseOver ? PlacementMode.MousePoint : PlacementMode.Bottom;
             menu.IsOpen = true;
+        }
+        private void ResultListBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (ResultListBox.SelectedItem is not CalendarEvent selectedEvent)
+                return;
+
+            ResultListBox.SelectedItem = null;
+
+            if (DataContext is MainViewModel viewModel)
+            {
+                viewModel.OpenSearchResult(selectedEvent);
+            }
         }
     }
 }
